@@ -29,7 +29,7 @@
         : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
       var meta = document.getElementById('themeColorMeta');
-      if (meta) meta.setAttribute('content', '#000000');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#F6F1E7');
     } catch (err) {
       document.documentElement.setAttribute('data-theme', 'light');
     }
@@ -61,15 +61,15 @@
 
   /* ---------------------------------------------------------- 1 */
   :root {
-    --bg: #000000;
-    --ink: #F3F1ED;
-    --meta: #8F8D88;
-    --surface: #0B0B0B;
-    --line: #262626;
+    --bg: #F6F1E7;
+    --ink: #1C1A17;
+    --meta: #83786B;
+    --surface: #FFFFFF;
+    --line: #E4DCCB;
     --accent: #9A4452;
-    --accent-soft: color-mix(in srgb, var(--accent) 28%, transparent);
-    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.40), 0 24px 64px -32px rgba(0, 0, 0, 0.85);
-    --shadow-float: 0 2px 6px rgba(0, 0, 0, 0.50), 0 32px 80px -32px rgba(0, 0, 0, 0.90);
+    --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+    --shadow-card: 0 1px 2px rgba(28, 26, 23, 0.06), 0 24px 64px -32px rgba(28, 26, 23, 0.18);
+    --shadow-float: 0 2px 6px rgba(28, 26, 23, 0.08), 0 32px 80px -32px rgba(28, 26, 23, 0.24);
     --radius-lg: 20px;
     --radius-md: 12px;
     --radius-sm: 8px;
@@ -78,7 +78,7 @@
     --speed: 180ms;
     --font-ui: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   html[data-theme="dark"] {
@@ -362,7 +362,17 @@
     justify-content: center;
     overflow: hidden;
   }
-  .brand-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .brand-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: none;
+    transition: filter var(--speed) var(--ease-io);
+  }
+  html[data-theme="dark"] .brand-logo img {
+    filter: invert(1);
+  }
   .brand-name {
     font-family: var(--font-display);
     font-optical-sizing: auto;
@@ -2795,7 +2805,7 @@
   }
 
   function applyThemeColor(theme) {
-    if (themeColorMeta) themeColorMeta.content = '#000000';
+    if (themeColorMeta) themeColorMeta.content = theme === 'dark' ? '#000000' : '#F6F1E7';
   }
 
   themeToggleBtn.addEventListener('click', () => {
