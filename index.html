@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Buryit — Kill impulse buying when you need it</title>
 <meta name="description" content="A 4-question friction test that stops impulse buying before it hits your wallet.">
-<meta name="theme-color" content="#F5F3EF" id="themeColorMeta">
+<meta name="theme-color" content="#000000" id="themeColorMeta">
 <meta property="og:title" content="Buryit">
 <meta property="og:description" content="Kill impulse buying before it kills your wallet.">
 <meta property="og:type" content="website">
@@ -29,7 +29,7 @@
         : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
       var meta = document.getElementById('themeColorMeta');
-      if (meta) meta.setAttribute('content', theme === 'dark' ? '#111111' : '#F5F3EF');
+      if (meta) meta.setAttribute('content', '#000000');
     } catch (err) {
       document.documentElement.setAttribute('data-theme', 'light');
     }
@@ -61,15 +61,15 @@
 
   /* ---------------------------------------------------------- 1 */
   :root {
-    --bg: #F5F3EF;
-    --ink: #171717;
-    --meta: #85837E;
-    --surface: #FFFFFF;
-    --line: #DEDCD6;
-    --accent: #702C39;
+    --bg: #000000;
+    --ink: #F3F1ED;
+    --meta: #8F8D88;
+    --surface: #0B0B0B;
+    --line: #262626;
+    --accent: #9A4452;
     --accent-soft: color-mix(in srgb, var(--accent) 28%, transparent);
-    --shadow-card: 0 1px 2px rgba(23, 23, 23, 0.04), 0 24px 64px -32px rgba(23, 23, 23, 0.20);
-    --shadow-float: 0 2px 6px rgba(23, 23, 23, 0.06), 0 32px 80px -32px rgba(23, 23, 23, 0.32);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.40), 0 24px 64px -32px rgba(0, 0, 0, 0.85);
+    --shadow-float: 0 2px 6px rgba(0, 0, 0, 0.50), 0 32px 80px -32px rgba(0, 0, 0, 0.90);
     --radius-lg: 20px;
     --radius-md: 12px;
     --radius-sm: 8px;
@@ -78,20 +78,69 @@
     --speed: 180ms;
     --font-ui: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-    color-scheme: light;
+    color-scheme: dark;
   }
 
   html[data-theme="dark"] {
-    --bg: #111111;
+    --bg: #000000;
     --ink: #F3F1ED;
-    --meta: #92908B;
-    --surface: #191919;
-    --line: #303030;
-    --accent: #A66B75;
+    --meta: #8F8D88;
+    --surface: #0B0B0B;
+    --line: #262626;
+    --accent: #9A4452;
     --accent-soft: color-mix(in srgb, var(--accent) 32%, transparent);
-    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.30), 0 24px 64px -32px rgba(0, 0, 0, 0.70);
-    --shadow-float: 0 2px 6px rgba(0, 0, 0, 0.40), 0 32px 80px -32px rgba(0, 0, 0, 0.80);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.40), 0 24px 64px -32px rgba(0, 0, 0, 0.85);
+    --shadow-float: 0 2px 6px rgba(0, 0, 0, 0.50), 0 32px 80px -32px rgba(0, 0, 0, 0.90);
     color-scheme: dark;
+  }
+
+  /* ---------------------------------------------------------- 1b: 3D backdrop */
+  .bg3d {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    perspective: 1600px;
+  }
+  .bg3d-cube {
+    position: absolute;
+    transform-style: preserve-3d;
+    will-change: transform;
+    animation: bg3dSpin 48s linear infinite, bg3dFloat 14s ease-in-out infinite;
+    filter:
+      drop-shadow(0 0 1px rgba(255, 255, 255, 0.35))
+      drop-shadow(0 0 28px rgba(255, 255, 255, 0.10))
+      drop-shadow(0 0 60px rgba(154, 68, 82, 0.30));
+    opacity: 0.92;
+  }
+  .bg3d-cube > span {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #3c3c3c 0%, #121212 55%, #000000 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.75), inset 0 0 1px rgba(255, 255, 255, 0.4);
+  }
+  .bg3d-cube > span:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
+  .bg3d-cube > span:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); background: linear-gradient(135deg, #202020 0%, #080808 55%, #000000 100%); }
+  .bg3d-cube > span:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); background: linear-gradient(135deg, #2a2a2a 0%, #0a0a0a 55%, #000000 100%); }
+  .bg3d-cube > span:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); background: linear-gradient(135deg, #2a2a2a 0%, #0a0a0a 55%, #000000 100%); }
+  .bg3d-cube > span:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); background: linear-gradient(135deg, #4a4a4a 0%, #141414 60%, #000000 100%); }
+  .bg3d-cube > span:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); background: linear-gradient(135deg, #181818 0%, #060606 55%, #000000 100%); }
+
+  .bg3d-cube--1 { --s: 220px; width: var(--s); height: var(--s); top: 6%; left: 4%; }
+  .bg3d-cube--2 { --s: 150px; width: var(--s); height: var(--s); top: 58%; left: 12%; animation-duration: 60s, 17s; animation-delay: 0s, -4s; }
+  .bg3d-cube--3 { --s: 260px; width: var(--s); height: var(--s); top: 14%; right: 6%; animation-duration: 70s, 20s; animation-direction: reverse, normal; }
+  .bg3d-cube--4 { --s: 170px; width: var(--s); height: var(--s); bottom: 8%; right: 14%; animation-duration: 54s, 16s; animation-delay: -10s, -2s; }
+  .bg3d-cube--5 { --s: 120px; width: var(--s); height: var(--s); top: 36%; left: 46%; animation-duration: 40s, 12s; animation-direction: reverse, normal; }
+
+  @keyframes bg3dSpin {
+    from { transform: rotateX(0deg) rotateY(0deg); }
+    to { transform: rotateX(360deg) rotateY(360deg); }
+  }
+  @keyframes bg3dFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -26px; }
   }
 
   /* ---------------------------------------------------------- 2 */
@@ -301,7 +350,19 @@
     align-items: center;
     gap: 10px;
   }
-  .brand-mark { width: 20px; height: 20px; flex-shrink: 0; }
+  .brand-logo {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 7px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .brand-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .brand-name {
     font-family: var(--font-display);
     font-optical-sizing: auto;
@@ -2062,15 +2123,22 @@
 </head>
 <body>
 
+<div class="bg3d" aria-hidden="true">
+  <div class="bg3d-cube bg3d-cube--1"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="bg3d-cube bg3d-cube--2"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="bg3d-cube bg3d-cube--3"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="bg3d-cube bg3d-cube--4"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="bg3d-cube bg3d-cube--5"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+
 <a class="skip-link" href="#test">Skip to the friction test</a>
 
 <header class="site-header">
   <div class="shell header-row">
     <a href="./" aria-label="Buryit home" class="brand">
-      <svg class="brand-mark" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <circle cx="10" cy="10" r="7.2" stroke="var(--ink)" stroke-width="1.5"/>
-        <path d="M4.9 15.1L15.1 4.9" stroke="var(--accent)" stroke-width="1.5"/>
-      </svg>
+      <span class="brand-logo">
+        <img src="logo-tag.png" alt="Buryit logo" width="28" height="28" loading="eager" onerror="this.style.display='none'">
+      </span>
       <span class="brand-name">Buryit</span>
     </a>
     <nav class="site-nav" aria-label="Primary">
@@ -2727,7 +2795,7 @@
   }
 
   function applyThemeColor(theme) {
-    if (themeColorMeta) themeColorMeta.content = theme === 'dark' ? '#111111' : '#F5F3EF';
+    if (themeColorMeta) themeColorMeta.content = '#000000';
   }
 
   themeToggleBtn.addEventListener('click', () => {
