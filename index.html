@@ -96,6 +96,103 @@
     .bg3d-canvas { opacity: 0.9; }
   }
 
+  /* ---------------------------------------------------------- 1c: intro splash */
+  html.intro-lock,
+  html.intro-lock body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .intro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 24px;
+    text-align: center;
+    background: transparent;
+    cursor: default;
+    animation: introOverlayOut 3400ms linear both;
+  }
+  @keyframes introOverlayOut {
+    0%, 97% { visibility: visible; pointer-events: auto; }
+    100% { visibility: hidden; pointer-events: none; }
+  }
+
+  .intro-loader {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    animation: introLoaderFade 3400ms var(--ease-io) both;
+  }
+  .intro-loader span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink);
+    animation: introDot 900ms ease-in-out infinite;
+  }
+  .intro-loader span:nth-child(2) { animation-delay: 120ms; }
+  .intro-loader span:nth-child(3) { animation-delay: 240ms; }
+  @keyframes introDot {
+    0%, 100% { opacity: 0.25; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+  @keyframes introLoaderFade {
+    0% { opacity: 1; }
+    24% { opacity: 1; }
+    32%, 100% { opacity: 0; visibility: hidden; }
+  }
+
+  .intro-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    animation: introTextSeq 3400ms var(--ease) both;
+  }
+  .intro-eyebrow {
+    margin: 0;
+    font-size: clamp(15px, 2vw, 19px);
+    font-weight: 500;
+    color: var(--meta);
+    letter-spacing: 0.01em;
+  }
+  .intro-quote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: clamp(2rem, 6.2vw, 4.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    max-width: 18ch;
+  }
+  @keyframes introTextSeq {
+    0%, 29% { opacity: 0; transform: translateY(18px); }
+    56%, 83% { opacity: 1; transform: none; }
+    97%, 100% { opacity: 0; transform: translateY(-14px); }
+  }
+
+  .site-content {
+    animation: siteReveal 700ms var(--ease-io) 2820ms both;
+  }
+  @keyframes siteReveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .intro-overlay { animation: none; visibility: hidden; pointer-events: none; }
+    .intro-loader, .intro-text, .intro-loader span { animation: none; opacity: 0; }
+    .site-content { animation: none; opacity: 1; }
+  }
+
   /* ---------------------------------------------------------- 2 */
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
@@ -2140,6 +2237,16 @@
   <div class="bg3d-vignette"></div>
 </div>
 
+<div class="intro-overlay" id="introOverlay" aria-hidden="true">
+  <div class="intro-loader"><span></span><span></span><span></span></div>
+  <div class="intro-text">
+    <p class="intro-eyebrow">Stop asking</p>
+    <p class="intro-quote">&ldquo;Should I buy this?&rdquo;</p>
+  </div>
+</div>
+
+<div class="site-content" id="siteContent">
+
 <a class="skip-link" href="#test">Skip to the friction test</a>
 
 <header class="site-header">
@@ -2655,6 +2762,8 @@
 
 <!-- Toasts -->
 <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
+
+</div><!-- /#siteContent -->
 
 <noscript>
   <style>
@@ -4267,6 +4376,41 @@
   } else {
     start();
   }
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var overlay = document.getElementById('introOverlay');
+  if (!overlay) return;
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduceMotion) {
+    overlay.parentNode.removeChild(overlay);
+    return;
+  }
+
+  document.documentElement.classList.add('intro-lock');
+
+  var done = false;
+  function finish() {
+    if (done) return;
+    done = true;
+    document.documentElement.classList.remove('intro-lock');
+    overlay.style.pointerEvents = 'none';
+    setTimeout(function () {
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    }, 60);
+  }
+
+  overlay.addEventListener('click', finish);
+  overlay.addEventListener('animationend', function (e) {
+    if (e.animationName === 'introOverlayOut') finish();
+  });
+  // Safety net in case animationend never fires (e.g. tab backgrounded).
+  setTimeout(finish, 3700);
 })();
 </script>
 </body>
