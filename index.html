@@ -97,12 +97,6 @@
   }
 
   /* ---------------------------------------------------------- 1c: intro splash */
-  /* Sequence (motion allowed):
-     0.0–2.4s  text in, hold
-     2.4s       overlay slides up as one sheet (introExit 1s) — same black
-                background, so the bg3d canvas is never exposed; reads as the
-                page scrolling down beneath the splash
-     3.4s       overlay gone, site unlocked + content rises from below */
   html.intro-lock,
   html.intro-lock body {
     height: 100%;
@@ -120,27 +114,20 @@
     gap: 20px;
     padding: 24px;
     text-align: center;
-    background: #000000; /* solid black sheet — bg3d stays hidden behind it */
+    background: transparent;
     cursor: default;
-    will-change: transform;
+    animation: introOverlayOut 3400ms linear both;
   }
-  .intro-overlay.is-leaving {
-    animation: introExit 1000ms var(--ease) both; /* slide up + reveal content scrolling beneath */
-  }
-  @keyframes introExit {
-    to { transform: translateY(-100%); }
-  }
-  .intro-overlay.is-done {
-    visibility: hidden;
-    pointer-events: none;
+  @keyframes introOverlayOut {
+    0%, 97% { visibility: visible; pointer-events: auto; }
+    100% { visibility: hidden; pointer-events: none; }
   }
 
   .intro-loader {
     display: flex;
     align-items: center;
     gap: 7px;
-    opacity: 1;
-    visibility: visible;
+    animation: introLoaderFade 3400ms var(--ease-io) both;
   }
   .intro-loader span {
     width: 6px;
@@ -155,11 +142,10 @@
     0%, 100% { opacity: 0.25; transform: scale(0.8); }
     50% { opacity: 1; transform: scale(1.15); }
   }
-  .intro-overlay.is-leaving .intro-loader {
-    animation: introLoaderFade 400ms var(--ease-io) both;
-  }
   @keyframes introLoaderFade {
-    to { opacity: 0; visibility: hidden; }
+    0% { opacity: 1; }
+    24% { opacity: 1; }
+    32%, 100% { opacity: 0; visibility: hidden; }
   }
 
   .intro-text {
@@ -167,6 +153,7 @@
     flex-direction: column;
     align-items: center;
     gap: 16px;
+    animation: introTextSeq 3400ms var(--ease) both;
   }
   .intro-eyebrow {
     margin: 0;
@@ -186,30 +173,24 @@
     color: var(--ink);
     max-width: 18ch;
   }
-  /* In / hold / subtle lift — runs 0–2.4s; its animationend is the JS
-     trigger for the overlay exit, so the timing lives here. */
-  .intro-text {
-    animation: introTextSeq 2400ms var(--ease) both;
-  }
   @keyframes introTextSeq {
     0%, 29% { opacity: 0; transform: translateY(18px); }
     56%, 83% { opacity: 1; transform: none; }
-    97%, 100% { opacity: 1; transform: translateY(-14px); }
+    97%, 100% { opacity: 0; transform: translateY(-14px); }
   }
 
-  /* Site rises in from below, starting as the sheet slides away. */
   .site-content {
-    animation: siteRise 950ms var(--ease) 2440ms both;
+    animation: siteReveal 700ms var(--ease-io) 2820ms both;
   }
-  @keyframes siteRise {
-    from { opacity: 0; transform: translateY(11vh); }
-    to { opacity: 1; transform: none; }
+  @keyframes siteReveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .intro-overlay { animation: none; visibility: hidden; pointer-events: none; }
     .intro-loader, .intro-text, .intro-loader span { animation: none; opacity: 0; }
-    .site-content { animation: none; opacity: 1; transform: none; }
+    .site-content { animation: none; opacity: 1; }
   }
 
   /* ---------------------------------------------------------- 2 */
@@ -4401,10 +4382,6 @@
 (function () {
   'use strict';
 
-  // Intro splash → scroll-down transition.
-  // 0–2.4s: quote shows (CSS introTextSeq). At 2.4s the overlay slides up
-  // as one solid sheet while the site content rises from below, reading as
-  // one continuous downward scroll. All timings match the CSS delays.
   var overlay = document.getElementById('introOverlay');
   if (!overlay) return;
 
@@ -4418,45 +4395,22 @@
   document.documentElement.classList.add('intro-lock');
 
   var done = false;
-  var left = false;
-  var leaveTimer = null;
-  var safetyTimer = null;
-
   function finish() {
     if (done) return;
     done = true;
-    clearTimeout(leaveTimer);
-    clearTimeout(safetyTimer);
-    // If the exit was skipped (click), jump the sheet out instantly.
-    overlay.classList.add('is-done');
     document.documentElement.classList.remove('intro-lock');
+    overlay.style.pointerEvents = 'none';
     setTimeout(function () {
       if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
     }, 60);
   }
 
-  // Fires exactly once: start the slide-up exit at the 2.4s mark.
-  function leave() {
-    if (left) return;
-    left = true;
-    overlay.classList.add('is-leaving');
-    // Unlock scroll just before the sheet clears the viewport, so the
-    // content rise and the unlock feel like one motion.
-    leaveTimer = setTimeout(finish, 900);
-  }
-
-  overlay.addEventListener('click', function () {
-    // Skip straight to the site.
-    finish();
-  });
-
+  overlay.addEventListener('click', finish);
   overlay.addEventListener('animationend', function (e) {
-    if (e.animationName === 'introTextSeq') leave();
+    if (e.animationName === 'introOverlayOut') finish();
   });
-
   // Safety net in case animationend never fires (e.g. tab backgrounded).
-  setTimeout(leave, 2500);
-  safetyTimer = setTimeout(finish, 4000);
+  setTimeout(finish, 3700);
 })();
 </script>
 </body>
