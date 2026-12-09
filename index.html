@@ -199,7 +199,7 @@
     <nav class="main" aria-label="Primary">
       <a href="#answers">Verdicts</a>
       <a href="#how">How it works</a>
-      <a href="install.html">Install</a>
+      <a href="/install">Install</a>
       <a href="#benefits">Benefits</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -242,7 +242,7 @@
   <section id="how">
     <div class="wrap">
       <h2>Set up once. Check in seconds.</h2>
-      <p class="inst">Not installed yet? <a href="install.html?dl=1">Download it and follow the 2-minute install guide.</a></p>
+      <p class="inst">Not installed yet? <a href="/install?dl=1">Download it and follow the 2-minute install guide.</a></p>
       <ol class="steps"><li><h3>Add your AI key</h3><p>Choose a provider and paste your key. Buryit loads the model list for you. The key stays on your device.</p><div class="xp"><div class="xpan"><h3>Connect your AI</h3><p class="sm">Buryit uses your own API key to write its verdicts.</p><span class="xl">AI provider<span class="xi">Groq</span></span><span class="xl">API key<span class="xi">••••••••3f9a</span></span><span class="xb">Save and continue</span></div></div></li><li><h3>Type what you’re eyeing</h3><p>Enter the item and its price, or press Detect on a product page. That’s all Buryit needs from you.</p><div class="xp"><div class="xpan"><span class="xl">What are you eyeing?<span class="xi">Wireless earbuds</span></span><span class="xl">Price (AED)<span class="xi">349</span></span><span class="xb">Analyze purchase</span></div></div></li><li><h3>Get your verdict</h3><p>Buryit checks your history and store prices, then answers. If it’s worth buying, you’ll still see up to two cheaper options.</p><div class="xp"><div class="xpan"><div class="vd wait"><div class="vt"><b>Buryit</b><small>AED 349</small></div><h3>Wireless earbuds</h3><span class="badge">Wait</span><p>Amazon.ae has the same pair for less.</p><ul class="deals"><li><span>Amazon.ae</span><span class="amt">AED 319</span></li></ul></div></div></div></li></ol>
     </div>
   </section>
@@ -269,7 +269,7 @@
       <h2>Still wondering?</h2>
       <div>
         <details><summary>Is Buryit really free?</summary><p>Yes. You pay your AI provider directly for what you use, and some providers offer free usage.</p></details>
-        <details><summary>How do I install it?</summary><p>Press Download. Buryit comes as a zip. Unzip it, open your browser’s extensions page, turn on Developer mode and choose Load unpacked. The <a href="install.html" style="text-decoration:underline">install guide</a> walks you through it in about two minutes.</p></details>
+        <details><summary>How do I install it?</summary><p>Press Download. Buryit comes as a zip. Unzip it, open your browser’s extensions page, turn on Developer mode and choose Load unpacked. The <a href="/install" style="text-decoration:underline">install guide</a> walks you through it in about two minutes.</p></details>
         <details><summary>Do I need to be technical to set it up?</summary><p>No. Follow the install guide, then paste one key from your AI provider and pick a model from the list. After that, you type an item and a price.</p></details>
         <details><summary>Will it slow down my shopping?</summary><p>It takes seconds, and it’s optional. Open it only when you’re tempted.</p></details>
         <details><summary>What if the verdict is wrong?</summary><p>You’re always in charge. Buryit is a second opinion, not a lock on your wallet.</p></details>
@@ -295,7 +295,7 @@
 <footer>
   <div class="wrap foot">
     <div><b style="color:var(--ink)">Buryit</b><br>Not financial advice, just a second opinion.<br><span id="year"></span></div>
-    <nav aria-label="Footer"><a href="#answers">Verdicts</a><a href="#how">How it works</a><a href="install.html">Install guide</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav>
+    <nav aria-label="Footer"><a href="#answers">Verdicts</a><a href="#how">How it works</a><a href="/install">Install guide</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav>
   </div>
 </footer>
 
@@ -320,7 +320,7 @@
 <script>
 (function () {
   'use strict';
-  var INSTALL_URL = 'install.html?dl=1'; // starts the zip download, then shows the install guide
+  var INSTALL_URL = '/install?dl=1'; // starts the zip download, then shows the install guide
   var toast = document.getElementById('toast'), timer;
   function say(m) { toast.textContent = m; toast.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('show'); }, 3500); }
   function hasExt() { return document.documentElement.hasAttribute('data-buryit-extension'); }
