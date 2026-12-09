@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Install Buryit: dig it out of the zip in 2 minutes</title>
+<meta name="description" content="Step-by-step guide to install the Buryit extension: unzip, open the extensions page, turn on Developer mode, load unpacked, pin it.">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f0ea;--card:#fbfaf7;--ink:#1f2421;--meta:#62665c;--line:#ddd8cc;--forest:#1f4d3a;--fi:#f3f0ea;--buy:#17805a;--buy-bg:#dcf1e6;--wait:#a86a0c;--wait-bg:#fbebc6;--skip:#b8483c;--skip-bg:#f8dcd7;--font:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;font:400 16px/1.6 var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,pre{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s,transform .15s}
+.btn:hover{border-color:var(--meta)}.btn:active{transform:scale(.97)}
+.btn-p{background:var(--forest);border-color:var(--forest);color:var(--fi)}.btn-p:hover{background:#17402f}
+.hero .btn-p{background:var(--fi);color:var(--forest);border-color:var(--fi)}.hero .btn-p:hover{background:#fff}
+
+/* hero */
+.hero{background:var(--forest);color:var(--fi);padding:28px 0 clamp(48px,7vw,88px)}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(40px,7vw,80px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}.brand img{width:28px;height:28px;border-radius:9px}
+.nav a.back{font-size:14.5px;font-weight:600;color:#c4d3c9;text-decoration:none}.nav a.back:hover{color:#fff}
+h1{font-size:clamp(3rem,10vw,7.4rem);line-height:.92;letter-spacing:-.04em;font-weight:800;font-stretch:75%;max-width:11ch}
+.lede{margin-top:24px;font-size:clamp(1.05rem,1.7vw,1.25rem);color:#c4d3c9;max-width:46ch}
+.dl{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(243,240,234,.12);font-weight:600;font-size:14.5px}
+.pill i{width:9px;height:9px;border-radius:50%;background:#7fe0b2;animation:pulse 1.2s ease-in-out infinite}
+.pill.off i{background:#f0b45c;animation:none}
+@keyframes pulse{50%{opacity:.25;transform:scale(.7)}}
+
+/* layout */
+.shell{display:grid;gap:56px;padding:56px 0 24px}
+.rail{display:none}
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 0;font-size:14px;font-weight:600}
+.bar .wrap{display:flex;align-items:center;gap:14px}
+.track{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.track b{display:block;height:100%;width:0;background:var(--forest);border-radius:99px;transition:width .5s cubic-bezier(.22,1,.36,1)}
+@media(min-width:960px){.shell{grid-template-columns:230px 1fr}.rail{display:block;position:sticky;top:72px;align-self:start}
+.rail li a{display:flex;align-items:center;gap:12px;padding:9px 0;text-decoration:none;color:var(--meta);font-weight:600;font-size:15px}
+.rail li a:hover{color:var(--ink)}
+.rail li a span{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;transition:all .25s}
+.rail li.on a{color:var(--forest)}.rail li.ok a{color:var(--ink)}
+.rail li.ok a span{background:var(--forest);border-color:var(--forest);color:var(--fi)}.rail li.on a span{border-color:var(--forest)}}
+
+/* steps */
+.step{padding:36px 0 44px;border-top:2px solid var(--ink)}
+.step:first-child{border-top:0;padding-top:0}
+.step h2{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.08;letter-spacing:-.025em;font-weight:800;display:flex;gap:16px;align-items:baseline}
+.step h2 em{font-style:normal;color:var(--forest);font-stretch:75%;font-size:1.25em}
+.step p.t{margin-top:14px;color:var(--meta);max-width:60ch}
+.step>*+*{margin-top:18px}.step>h2+*{margin-top:14px}
+.step.ok h2 em::after{content:" ✓"}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#efeae0;border:1px solid #e3ded2}
+.seg button{border:0;background:transparent;border-radius:999px;padding:7px 16px;font-weight:700;font-size:13.5px;color:var(--meta);cursor:pointer;transition:background .18s,color .18s}
+.seg button[aria-selected=true]{background:var(--forest);color:var(--fi)}
+.code{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:14px;background:#fff;border:1px solid var(--line);font:600 1.05rem var(--mono);max-width:440px}
+.code span{flex:1;overflow-x:auto;white-space:nowrap}.code .btn{min-height:36px;padding:6px 14px;font-size:13.5px}
+.note,.warn{padding:14px 18px;border-radius:14px;font-size:14.5px;max-width:62ch}
+.note{background:var(--card);border:1px solid var(--line);color:var(--meta)}
+.warn{background:var(--wait-bg);color:#6b4308}.warn b,.note b{color:var(--ink)}
+.warn b{color:#4d2f05}
+pre.tree{font:500 13.5px/1.7 var(--mono);background:var(--ink);color:#e9e5db;padding:18px 20px;border-radius:14px;overflow-x:auto;max-width:520px}
+pre.tree b{color:#7fe0b2;font-weight:600}pre.tree s{text-decoration:none;color:#f0b45c}
+.pane[hidden]{display:none}.pane ol{display:grid;gap:8px;counter-reset:n}
+.pane li{counter-increment:n;padding-left:34px;position:relative}.pane li::before{content:counter(n);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--line);font-size:12px;font-weight:800;display:grid;place-items:center}
+kbd,code.i{font:600 .88em var(--mono);background:#e8e3d7;padding:2px 7px;border-radius:6px}
+
+/* faux chrome extensions page: the one big moment */
+.fx{max-width:620px;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 24px 48px -28px rgba(31,36,33,.5)}
+.fx-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#efeae0;border-bottom:1px solid var(--line);font:500 12.5px var(--mono);color:var(--meta)}
+.fx-bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}.fx-bar span{margin-left:8px;flex:1;background:#fff;border-radius:99px;padding:3px 12px}
+.fx-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;font-size:1.25rem;font-weight:800}
+.fx-sw{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600}
+.sw{width:46px;height:26px;border-radius:99px;border:0;background:#c9c5ba;position:relative;cursor:pointer;transition:background .25s;box-shadow:0 0 0 0 rgba(31,77,58,.5);animation:ring 1.8s infinite}
+.sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.sw[aria-checked=true]{background:var(--forest);animation:none}.sw[aria-checked=true] i{transform:translateX(20px)}
+@keyframes ring{70%{box-shadow:0 0 0 12px rgba(31,77,58,0)}}
+.fx-tools{display:flex;gap:10px;flex-wrap:wrap;padding:0 20px;max-height:0;opacity:0;overflow:hidden;transition:max-height .4s,opacity .3s,padding .4s}
+.fx.on .fx-tools{max-height:80px;opacity:1;padding:2px 20px 14px}
+.fx-b{padding:8px 16px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--forest)}
+.fx.on .fx-b:first-child{background:var(--forest);color:var(--fi);animation:ring 1.8s infinite}
+.fx-body{padding:16px 20px 20px;background:var(--bg);font-size:14.5px;color:var(--meta);min-height:70px;transition:color .3s}
+.fx.on .fx-body{color:var(--forest);font-weight:600}
+
+/* faux toolbar for pinning */
+.tb{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:99px}
+.tb .pz{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#efeae0;font-weight:800}
+.tb img{width:28px;height:28px;border-radius:8px;opacity:.25;transition:opacity .4s,transform .4s}.tb.pin img{opacity:1;transform:scale(1.1)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{padding:7px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px;text-decoration:none}.chips a:hover{border-color:var(--forest);color:var(--forest)}
+.next{margin-top:24px}
+.fin{padding:56px 0;background:var(--forest);color:var(--fi);text-align:left}
+.fin h2{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.03em;font-weight:800;font-stretch:75%;line-height:1}.fin p{margin-top:14px;color:#c4d3c9;max-width:50ch}.fin .btn{margin-top:24px}
+.tr{padding:56px 0}.tr h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:20px}
+details{border-bottom:1px solid var(--line);max-width:760px}details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:700}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--meta);transition:transform .25s}details[open] summary::after{transform:rotate(45deg)}details[open] summary{color:var(--forest)}
+details p{padding:0 0 18px;color:var(--meta);max-width:62ch}
+footer{padding:28px 0 40px;font-size:14px;color:var(--meta)}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+#confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall var(--d) cubic-bezier(.3,.6,.5,1) forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(var(--r));opacity:.9}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="nav"><a class="brand" href="./"><img src="icon.png" alt="" width="28" height="28">Buryit</a><a class="back" href="./">Back to the site</a></div>
+    <h1>Dig Buryit out of the zip.</h1>
+    <p class="lede">Seven small steps, about two minutes. No account, no payment. Buryit installs like a Chrome extension because it is one. You just load it yourself.</p>
+    <div class="dl">
+      <span class="pill" id="dlState"><i></i><span id="dlText">Starting your download…</span></span>
+      <a class="btn btn-p" id="dlBtn" href="#" download>Download Buryit <span id="ver"></span></a>
+    </div>
+  </div>
+</header>
+
+<div class="bar"><div class="wrap"><span id="prog">0 of 7 done</span><div class="track"><b id="trackBar"></b></div></div></div>
+
+<div class="wrap shell">
+  <aside class="rail"><ol id="rail"></ol></aside>
+  <main id="steps">
+
+    <article class="step" id="s1" data-t="Get the zip">
+      <h2><em>1</em>Get the zip</h2>
+      <p class="t">The download starts by itself when you land here. Look for <code class="i">buryit-extension.zip</code> in your browser's download bar or your Downloads folder.</p>
+      <div class="note"><b>Nothing happened?</b> Press the Download button above. If your browser blocks it, allow downloads for this site and press it again.</div>
+    </article>
+
+    <article class="step" id="s2" data-t="Unzip it">
+      <h2><em>2</em>Unzip it, and keep the folder</h2>
+      <p class="t">Chrome can't load a zip. It needs the real folder. Pick your system:</p>
+      <div class="seg" data-tabs role="tablist" aria-label="Operating system"><button role="tab" data-k="win">Windows</button><button role="tab" data-k="mac">Mac</button><button role="tab" data-k="lin">Linux and ChromeOS</button></div>
+      <div class="pane" data-p="win"><ol><li>Open your <b>Downloads</b> folder.</li><li>Right-click <code class="i">buryit-extension.zip</code> and choose <b>Extract All…</b></li><li>Press <b>Extract</b>. A folder opens when it finishes.</li></ol></div>
+      <div class="pane" data-p="mac" hidden><ol><li>Open <b>Downloads</b> in Finder.</li><li>Double-click <code class="i">buryit-extension.zip</code>.</li><li>A folder called <code class="i">buryit-extension</code> appears next to it.</li></ol></div>
+      <div class="pane" data-p="lin" hidden><ol><li><b>ChromeOS:</b> open Files, double-click the zip, then drag the folder into <b>My files</b>.</li><li><b>Linux:</b> run <code class="i">unzip buryit-extension.zip -d ~/Documents</code></li></ol></div>
+      <p class="t">Open the folder. You should see <code class="i">manifest.json</code> directly inside it. That's the folder you'll load in step 5.</p>
+      <pre class="tree">Documents/
+└─ <b>buryit-extension/</b>      <s>◀ this is the one to pick</s>
+   ├─ <b>manifest.json</b>      <s>◀ Chrome looks for this</s>
+   ├─ popup.html
+   ├─ background.js
+   └─ fonts/ icons…</pre>
+      <div class="warn"><b>Move it somewhere permanent first</b> (like Documents). Chrome reads Buryit from this folder every time it starts. If you delete or move the folder later, the extension stops working.</div>
+    </article>
+
+    <article class="step" id="s3" data-t="Open extensions">
+      <h2><em>3</em>Open your extensions page</h2>
+      <p class="t">Websites aren't allowed to open <code class="i">chrome://</code> links, so copy this address, open a new tab and paste it.</p>
+      <div class="seg" id="br" role="tablist" aria-label="Browser"><button role="tab" data-b="chrome">Chrome</button><button role="tab" data-b="edge">Edge</button><button role="tab" data-b="brave">Brave</button></div>
+      <div class="code"><span id="url">chrome://extensions</span><button class="btn" id="copy" type="button">Copy</button></div>
+      <p class="t">Or use the menu: the three dots, then <b>Extensions</b>, then <b>Manage Extensions</b>.</p>
+    </article>
+
+    <article class="step" id="s4" data-t="Developer mode">
+      <h2><em>4</em>Flip on Developer mode</h2>
+      <p class="t">It's a switch in the top right of that page. It only unlocks the Load unpacked button. Try it on this practice page first:</p>
+      <div class="fx" id="fx">
+        <div class="fx-bar"><i></i><i></i><i></i><span id="fxUrl">chrome://extensions</span></div>
+        <div class="fx-head"><span>Extensions</span><span class="fx-sw">Developer mode <button class="sw" id="sw" role="switch" aria-checked="false" aria-label="Developer mode"><i></i></button></span></div>
+        <div class="fx-tools"><span class="fx-b">Load unpacked</span><span class="fx-b">Pack extension</span><span class="fx-b">Update</span></div>
+        <div class="fx-body" id="fxMsg">Flip the switch. Go on.</div>
+      </div>
+      <div class="note">On a work or school computer the switch may be greyed out. Your admin has locked it. Use your own browser profile or computer instead.</div>
+    </article>
+
+    <article class="step" id="s5" data-t="Load unpacked">
+      <h2><em>5</em>Load unpacked, pick the folder</h2>
+      <p class="t">On the real page, press <b>Load unpacked</b>. A file picker opens. Go to the <code class="i">buryit-extension</code> folder from step 2 and press <b>Select Folder</b> (on Mac, <b>Select</b>).</p>
+      <p class="t">Buryit appears in your extensions list with a green icon. No red <b>Errors</b> button means it worked.</p>
+      <div class="warn"><b>"Manifest file is missing"?</b> You picked a folder one level too high or too low. Open the folder you selected. If <code class="i">manifest.json</code> isn't directly inside, go into the next <code class="i">buryit-extension</code> folder and pick that one.</div>
+    </article>
+
+    <article class="step" id="s6" data-t="Pin it">
+      <h2><em>6</em>Pin Buryit to your toolbar</h2>
+      <p class="t">Click the puzzle-piece icon next to your address bar, find Buryit, and press the pin. Now it's always one click away.</p>
+      <div class="tb" id="tb"><span class="pz">⧉</span><img src="icon.png" alt="" width="28" height="28"></div>
+      <button class="btn" type="button" id="pinBtn">Press to pin</button>
+    </article>
+
+    <article class="step" id="s7" data-t="Connect your AI">
+      <h2><em>7</em>Connect your AI</h2>
+      <p class="t">Click the Buryit icon. On first open it asks for an AI provider and your key. Pick one, paste the key, and Buryit loads the model list for you. Your key stays on this device.</p>
+      <div class="chips" aria-label="Get an API key"><a href="https://console.groq.com/keys" target="_blank" rel="noopener">Get a Groq key</a><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI</a><a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Anthropic</a><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google Gemini</a><a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a></div>
+      <p class="t">Then try it: type something you're eyeing and a price in AED, and press <b>Analyze purchase</b>. Or open a product page and press <b>Detect name &amp; price from this page</b>.</p>
+    </article>
+
+  </main>
+</div>
+
+<section class="fin" id="fin" hidden>
+  <div class="wrap"><h2>Buryit is installed.</h2><p>Next time you're about to buy something on impulse, ask it first.</p><a class="btn btn-p" href="./" style="background:var(--fi);color:var(--forest);border-color:var(--fi)">Back to the site</a></div>
+</section>
+
+<section class="tr"><div class="wrap">
+  <h2>If something went sideways</h2>
+  <details><summary>I can't see "Load unpacked"</summary><p>Developer mode is off. Turn on the switch in the top right of the extensions page and the buttons appear.</p></details>
+  <details><summary>It says "Manifest file is missing or unreadable"</summary><p>You selected the zip, or the wrong folder. Select the folder that has <code class="i">manifest.json</code> directly inside it.</p></details>
+  <details><summary>The Buryit icon isn't in my toolbar</summary><p>Click the puzzle-piece icon and pin Buryit (step 6). Chrome hides new extensions there by default.</p></details>
+  <details><summary>Buryit stopped working after I tidied my files</summary><p>Chrome runs it from the folder you loaded. If the folder moved or was deleted, unzip again to a permanent place and repeat step 5.</p></details>
+  <details><summary>How do I update to a new version?</summary><p>Download the new zip and extract it over the old folder (or replace it). Then on the extensions page, press the circular reload arrow on the Buryit card. Your key, people and purchases stay.</p></details>
+  <details><summary>Does it work on my phone?</summary><p>Not yet. Chrome on Android and iPhone don't load unpacked extensions. Use Chrome, Edge or Brave on a computer.</p></details>
+  <details><summary>How do I remove it?</summary><p>Open Buryit, go to Settings, press <b>Remove all Buryit data</b>. Then press Remove on its card in the extensions page.</p></details>
+</div></section>
+
+<footer><div class="wrap">Buryit. Not financial advice, just a second opinion.</div></footer>
+<div id="confetti" aria-hidden="true"></div>
+
+<script>
+(function(){'use strict';
+var ZIP_URL='https://github.com/moneydevplz/buryit.extension/releases/download/1.3.0/buryit-extension.zip';
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var ver=(ZIP_URL.match(/download\/([^/]+)\//)||[])[1];if(ver)$('#ver').textContent='v'+ver;
+
+/* download */
+var dlBtn=$('#dlBtn'),dlText=$('#dlText'),dlState=$('#dlState');dlBtn.href=ZIP_URL;
+function start(){var a=document.createElement('a');a.href=ZIP_URL;a.download='buryit-extension.zip';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();dlState.classList.remove('off');dlText.textContent='Download started. Check your downloads bar.';}
+if(/[?&]dl=1/.test(location.search)){setTimeout(start,500);setTimeout(function(){dlState.classList.add('off');dlText.textContent='No download bar? Press the button.';},6000)}
+else{dlState.classList.add('off');dlText.textContent='Ready when you are.'}
+dlBtn.addEventListener('click',function(){dlState.classList.remove('off');dlText.textContent='Download started. Check your downloads bar.'});
+
+/* tabs */
+$$('[data-tabs]').forEach(function(g){var p=$$('[data-p]');
+ var os=/Mac/.test(navigator.platform)?'mac':/Win/.test(navigator.platform)?'win':'lin';
+ function pick(k){$$('button',g).forEach(function(b){b.setAttribute('aria-selected',b.dataset.k===k)});p.forEach(function(x){x.hidden=x.dataset.p!==k})}
+ g.addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(b.dataset.k)});pick(os)});
+
+/* browser address */
+var URLS={chrome:'chrome://extensions',edge:'edge://extensions',brave:'brave://extensions'};
+function setBr(k){$$('#br button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.b===k)});$('#url').textContent=URLS[k];$('#fxUrl').textContent=URLS[k]}
+var br=/Edg\//.test(navigator.userAgent)?'edge':'chrome';setBr(br);
+if(navigator.brave&&navigator.brave.isBrave)navigator.brave.isBrave().then(function(y){if(y)setBr('brave')}).catch(function(){});
+$('#br').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setBr(b.dataset.b)});
+$('#copy').addEventListener('click',function(){var t=$('#url').textContent,btn=this;
+ function ok(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1800)}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){btn.textContent='Select and copy'});else btn.textContent='Select and copy'});
+
+/* practice page */
+var fx=$('#fx'),sw=$('#sw');
+sw.addEventListener('click',function(){var on=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',on);fx.classList.toggle('on',on);
+ $('#fxMsg').textContent=on?'Nice. Load unpacked just appeared. That is the button for step 5.':'Flip the switch. Go on.'});
+$('#pinBtn').addEventListener('click',function(){var t=$('#tb');t.classList.toggle('pin');this.textContent=t.classList.contains('pin')?'Pinned':'Press to pin'});
+
+/* progress */
+var steps=$$('.step'),rail=$('#rail'),KEY='buryit.install',done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+steps.forEach(function(s,i){var li=document.createElement('li');li.innerHTML='<a href="#'+s.id+'"><span>'+(i+1)+'</span>'+s.dataset.t+'</a>';rail.appendChild(li);s._li=li;
+ var b=document.createElement('button');b.type='button';b.className='btn btn-p next';b.textContent=i<steps.length-1?'Done, next step':'All done';
+ b.addEventListener('click',function(){done[s.id]=true;save();paint();var n=steps[i+1];if(n)n.scrollIntoView({behavior:'smooth'});else if(allDone())boom()});s.appendChild(b)});
+function allDone(){return steps.every(function(s){return done[s.id]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+function paint(){var n=0;steps.forEach(function(s){var d=!!done[s.id];if(d)n++;s.classList.toggle('ok',d);s._li.classList.toggle('ok',d)});
+ $('#prog').textContent=n+' of '+steps.length+' done';$('#trackBar').style.width=(n/steps.length*100)+'%';$('#fin').hidden=!allDone()}
+paint();
+if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){steps.forEach(function(s){s._li.classList.toggle('on',s===e.target)})}})},{rootMargin:'-30% 0px -60% 0px'});steps.forEach(function(s){io.observe(s)})}
+
+function boom(){var c=$('#confetti'),cols=['#1f4d3a','#17805a','#a86a0c','#b8483c','#7fe0b2','#f0b45c'];
+ for(var i=0;i<70;i++){var p=document.createElement('i');p.style.cssText='left:'+Math.random()*100+'%;background:'+cols[i%6]+';--x:'+(Math.random()*240-120)+'px;--r:'+(Math.random()*900-450)+'deg;--d:'+(2+Math.random()*1.8)+'s;animation-delay:'+Math.random()*.5+'s';c.appendChild(p)}
+ setTimeout(function(){c.textContent=''},4500);$('#fin').scrollIntoView({behavior:'smooth'})}
+})();
+</script>
+</body>
+</html>
