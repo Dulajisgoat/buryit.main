@@ -98,9 +98,24 @@
   .dots { display: flex; gap: 6px; } .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
   .url { flex: 1; text-align: center; font-size: 12.5px; color: var(--meta); background: var(--card); border-radius: 6px; padding: 3px 0; }
   .page { padding: 28px; display: grid; grid-template-columns: 110px 1fr; gap: 20px; max-width: 56%; }
-  .page .img { aspect-ratio: 1; border-radius: 10px; background: var(--line); }
+  .page .img { aspect-ratio: 1; border-radius: 10px; background: var(--card); border: 1px solid var(--line); }
+  .page .img { display: flex; align-items: center; justify-content: center; }
+  .css-shoe { position: relative; width: 74%; aspect-ratio: 1.7; transform: rotate(-14deg); }
+  .css-shoe span { position: absolute; display: block; }
+  .cs-upper { left: 4%; right: 22%; top: 14%; bottom: 36%; background: linear-gradient(160deg, #f5f5f3, #b9b9b4); border-radius: 46% 40% 14% 14% / 60% 60% 24% 24%; }
+  .cs-collar { left: 4%; width: 26%; top: 4%; bottom: 40%; background: #2a2a28; border-radius: 50% 50% 30% 30%; }
+  .cs-toe { right: 0; top: 30%; width: 34%; bottom: 34%; background: #e6e6e1; border-radius: 0 60% 60% 0 / 0 50% 50% 0; }
+  .cs-lace { width: 2px; height: 26%; background: #2a2a28; border-radius: 2px; left: 38%; top: 22%; transform: rotate(-18deg); }
+  .cs-lace.l2 { left: 48%; top: 32%; }
+  .cs-lace.l3 { left: 58%; top: 42%; }
+  .cs-stripe { left: 14%; right: 26%; top: 56%; height: 4px; background: #2a2a28; border-radius: 4px; opacity: .8; }
+  .cs-sole { left: 0; right: 0; bottom: 4%; height: 22%; background: #3a3a37; border-radius: 999px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.35); }
   .page i { display: block; height: 10px; border-radius: 4px; background: var(--line); margin-bottom: 12px; }
-  .page .buy { height: 34px; width: 120px; border-radius: 8px; background: var(--ink); margin-top: 20px; }
+  .pdp-name { font-weight: 800; font-size: 17px; letter-spacing: -.01em; }
+  .pdp-meta { margin-top: 2px; font-size: 12.5px; color: var(--meta); }
+  .pdp-price { margin-top: 12px; font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+  .pdp-desc { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--meta); }
+  .page .buy { display: inline-block; margin-top: 16px; padding: 9px 16px; border-radius: 8px; background: var(--ink); color: var(--bg); font-weight: 700; font-size: 13px; }
   .pop-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; font-weight: 800; }
   .pop-top small { font-weight: 500; color: var(--meta); }
   .deals li { display: flex; justify-content: space-between; padding: 8px 12px; font-size: 13.5px; }
@@ -201,7 +216,7 @@
   .deals { margin-top: 12px; border: 1px solid var(--line); border-radius: 16px; }
   .xp { width: 100%; max-width: 380px; background: linear-gradient(180deg, #1b1b19, #121210); border-radius: 26px; box-shadow: 0 16px 36px -16px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.05); padding-bottom: 6px; font-size: 14px; line-height: 1.5; }
   .xp-top { display: flex; align-items: center; gap: 8px; padding: 14px 18px 10px; }
-  .xp-top img { width: 28px; height: 28px; border-radius: 9px; } .xp-top b { font-weight: 800; font-size: 19px; } .xp-top small { margin-left: auto; font-size: 12px; color: var(--meta); }
+  .xp-top img { width: 28px; height: 28px; box-sizing: border-box; padding: 4px; object-fit: contain; border-radius: 9px; background: var(--card); border: 1px solid var(--line); } .xp-top b { font-weight: 800; font-size: 19px; } .xp-top small { margin-left: auto; font-size: 12px; color: var(--meta); }
   .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0 14px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: #0f0f0d; }
   .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 2px 6px; border-radius: 999px; font-size: 11px; line-height: 1; font-weight: 700; color: var(--meta); }
   .tab svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -273,7 +288,7 @@
       </div>
 
       <div>
-        <div class="browser" aria-label="The real Buryit popup open on a store page"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">noon.com/running-shoes</div></div><div class="page"><div class="img"><img src="buryit.png" alt="" style="width:100%;height:100%;object-fit:contain;border-radius:10px"></div><div><i style="width:90%"></i><i style="width:60%"></i><i style="width:40%"></i><div class="buy"></div></div></div><div class="xp"><div class="xp-top"><img src="buryit.png" alt="" width="28" height="28"><b>Buryit</b><small>Buy less on impulse.</small></div><div class="tabs" aria-hidden="true"><span class="tab on"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><path d="M5.3 8.3l1.8 1.8 3.6-3.8"/></svg>Check</span><span class="tab"><svg viewBox="0 0 16 16"><path d="M3.2 5.3h9.6l-.7 7.6H3.9z"/><path d="M5.8 5.3V4.2a2.2 2.2 0 0 1 4.4 0v1.1"/></svg>Purchases</span><span class="tab"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.1"/><path d="M8 1.9v1.7M8 12.4v1.7M2.6 8h1.7M11.7 8h1.7M4.1 4.1l1.2 1.2M10.7 10.7l1.2 1.2M4.1 11.9l1.2-1.2M10.7 5.3l1.2-1.2"/></svg>Settings</span><span class="tab"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><path d="M6.4 6.4a1.7 1.7 0 1 1 2.4 1.5c-.5.3-.8.7-.8 1.2v.3"/><circle cx="8" cy="11.5" r=".5" fill="currentColor"/></svg>Help</span></div><div class="xpan"><div class="vd "><div class="vt"><b>Buryit</b><small>AED 549</small></div><h3>Running shoes</h3><span class="badge">Buy</span><p>No similar purchase in 14 months. Fair price. Noon has it for less.</p><ul class="deals"><li><span>Noon</span><span class="amt">AED 489</span></li><li><span>Amazon.ae</span><span class="amt">AED 509</span></li></ul><div class="xrow"><span>I bought it</span><span>Didn’t buy it</span></div></div></div></div></div><p class="caption">The real Buryit popup, taken from the extension itself.</p>
+        <div class="browser" aria-label="The real Buryit popup open on a store page"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">noon.com/running-shoes</div></div><div class="page"><div class="img"><div class="css-shoe" role="img" aria-label="Running shoe illustration"><span class="cs-upper"></span><span class="cs-collar"></span><span class="cs-toe"></span><span class="cs-lace l1"></span><span class="cs-lace l2"></span><span class="cs-lace l3"></span><span class="cs-stripe"></span><span class="cs-sole"></span></div></div><div class="pdp"><p class="pdp-name">Running shoes</p><p class="pdp-meta">Road running · Size 42</p><p class="pdp-price">AED 549</p><p class="pdp-desc">Lightweight daily trainer with a cushioned midsole and breathable mesh upper.</p><span class="buy">Add to cart</span></div></div><div class="xp"><div class="xp-top"><img src="buryit.png" alt="" width="28" height="28"><b>Buryit</b><small>Buy less on impulse.</small></div><div class="tabs" aria-hidden="true"><span class="tab on"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><path d="M5.3 8.3l1.8 1.8 3.6-3.8"/></svg>Check</span><span class="tab"><svg viewBox="0 0 16 16"><path d="M3.2 5.3h9.6l-.7 7.6H3.9z"/><path d="M5.8 5.3V4.2a2.2 2.2 0 0 1 4.4 0v1.1"/></svg>Purchases</span><span class="tab"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.1"/><path d="M8 1.9v1.7M8 12.4v1.7M2.6 8h1.7M11.7 8h1.7M4.1 4.1l1.2 1.2M10.7 10.7l1.2 1.2M4.1 11.9l1.2-1.2M10.7 5.3l1.2-1.2"/></svg>Settings</span><span class="tab"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><path d="M6.4 6.4a1.7 1.7 0 1 1 2.4 1.5c-.5.3-.8.7-.8 1.2v.3"/><circle cx="8" cy="11.5" r=".5" fill="currentColor"/></svg>Help</span></div><div class="xpan"><div class="vd "><div class="vt"><b>Buryit</b><small>AED 549</small></div><h3>Running shoes</h3><span class="badge">Buy</span><p>No similar purchase in 14 months. Fair price. Noon has it for less.</p><ul class="deals"><li><span>Noon</span><span class="amt">AED 489</span></li><li><span>Amazon.ae</span><span class="amt">AED 509</span></li></ul><div class="xrow"><span>I bought it</span><span>Didn’t buy it</span></div></div></div></div></div><p class="caption">The real Buryit popup, taken from the extension itself.</p>
       </div>
     </div>
   </div>
