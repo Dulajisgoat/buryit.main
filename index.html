@@ -45,15 +45,30 @@
 
   /* intro / welcome */
   .intro { height: 100vh; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; position: sticky; top: 0; z-index: 0; background: var(--bg); padding: clamp(36px, 10vh, 110px) 24px 48px; text-align: center; overflow: hidden; }
-  .intro-inner { display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 2.5vh, 22px); will-change: opacity, transform; }
+  .intro-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 2.5vh, 22px); will-change: opacity, transform; }
   .intro-welcome { font-family: var(--font), sans-serif; font-weight: 400; font-size: clamp(1.1rem, 2.4vw, 1.4rem); letter-spacing: .08em; text-transform: uppercase; color: var(--meta); }
   .intro-logo-ph { width: min(60vw, 26vh, 300px); height: min(60vw, 26vh, 300px); display: flex; align-items: center; justify-content: center; }
   .intro-logo-ph img { width: 100%; height: 100%; object-fit: contain; }
   .intro-title { font-family: var(--font), sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; font-size: clamp(3.2rem, min(22vw, 23vh), 13rem); line-height: .95; color: var(--ink); white-space: nowrap; }
-  .scroll-down { position: absolute; left: 50%; bottom: clamp(20px, 5vh, 48px); transform: translateX(-50%); display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); color: var(--ink); animation: bob 2.2s ease-in-out infinite; will-change: opacity; }
+  .scroll-down { position: absolute; left: 50%; bottom: clamp(20px, 5vh, 48px); transform: translateX(-50%); display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); color: var(--ink); animation: bob 2.2s ease-in-out infinite; will-change: opacity; z-index: 1; }
   .scroll-down:hover { border-color: var(--meta); }
   .scroll-down svg { width: 20px; height: 20px; }
   @keyframes bob { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+
+
+  /* 3D geometric cubes in the intro: white wireframes that keep spinning and drifting while idle */
+  .cubes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .cube-wrap { position: absolute; width: var(--s); height: var(--s); perspective: 800px; animation: drift var(--fd) ease-in-out infinite alternate; }
+  .cube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: spin var(--d) linear infinite; animation-delay: var(--delay); }
+  .face { position: absolute; inset: 0; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.035); box-shadow: 0 0 14px rgba(255,255,255,.12); opacity: .75; }
+  .face.front  { transform: translateZ(calc(var(--s) / 2)); }
+  .face.back   { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+  .face.right  { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+  .face.left   { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+  .face.top    { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+  .face.bottom { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+  @keyframes spin { from { transform: rotateX(0deg) rotateY(0deg); } to { transform: rotateX(360deg) rotateY(360deg); } }
+  @keyframes drift { from { translate: 0 0; } to { translate: 0 -22px; } }
 
   /* site content scrolls up and over the sticky intro, covering it as the page fades away */
   .site-content { position: relative; z-index: 1; background: var(--bg); }
@@ -203,12 +218,13 @@
   .steps .xp { margin-top: 20px; } .steps .xpan { padding: 16px 16px 14px; } .steps .xp h3 { margin: 0 0 4px; font-size: 1.15rem; } .steps .xp .sm { font-size: 12.5px; color: var(--meta); margin-bottom: 12px; }
   .browser { min-height: 580px; } .browser .xp { position: absolute; top: 58px; right: 16px; width: 340px; }
   .inst { margin-top: 18px; font-size: 14.5px; color: var(--meta); } .inst a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .popup[open] { animation: none; } .scroll-down { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .popup[open] { animation: none; } .scroll-down { animation: none; } .cube, .cube-wrap { animation: none !important; } }
 </style>
 </head>
 <body>
 
 <section class="intro" id="intro">
+  <div class="cubes" id="cubes" aria-hidden="true"></div>
   <div class="intro-inner">
     <p class="intro-welcome">Welcome to</p>
     <div class="intro-logo-ph">
@@ -450,6 +466,29 @@
   });
 
   document.getElementById('year').textContent = '\u00A9 ' + new Date().getFullYear();
+
+
+  // Build the 3D cubes. Each one spins and drifts on its own timing, so the motion never stops.
+  var cubesEl = document.getElementById('cubes');
+  if (cubesEl) {
+    var CUBES = [
+      { l: 6,  t: 16, s: 58, d: 16, fd: 6,   delay: -2 },
+      { l: 20, t: 72, s: 34, d: 12, fd: 5,   delay: -7 },
+      { l: 80, t: 12, s: 46, d: 20, fd: 7,   delay: -4 },
+      { l: 90, t: 64, s: 74, d: 18, fd: 8,   delay: -9 },
+      { l: 44, t: 6,  s: 26, d: 10, fd: 4.5, delay: -1 },
+      { l: 70, t: 84, s: 40, d: 14, fd: 6.5, delay: -5 },
+      { l: 10, t: 44, s: 90, d: 24, fd: 9,   delay: -11 },
+      { l: 94, t: 36, s: 30, d: 11, fd: 5.5, delay: -3 }
+    ];
+    var faces = ['front', 'back', 'right', 'left', 'top', 'bottom'];
+    cubesEl.innerHTML = CUBES.map(function (c) {
+      return '<div class="cube-wrap" style="--s:' + c.s + 'px;left:' + c.l + '%;top:' + c.t + '%;--fd:' + c.fd + 's">' +
+        '<div class="cube" style="--d:' + c.d + 's;--delay:' + c.delay + 's">' +
+        faces.map(function (f) { return '<i class="face ' + f + '"></i>'; }).join('') +
+        '</div></div>';
+    }).join('');
+  }
 
   // Fade and lift the intro away as the page scrolls over it.
   var introInner = document.querySelector('.intro-inner');
