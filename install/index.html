@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Install Buryit</title>
 <meta name="description" content="Install the Buryit browser extension in about two minutes.">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#f1f7ef">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -18,48 +18,34 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0a0a; --card: #161614; --ink: #f5f5f3; --meta: #9b9b96; --line: #2b2b28;
-    --accent: #f5f5f3; --accent-ink: #0a0a0a;
-    --buy: #f5f5f3; --buy-bg: #1d1d1a; --wait: #c7c7c0; --wait-bg: #1a1a18; --skip: #6f6f6a; --skip-bg: #151513;
+    --bg: #f1f7ef; --card: #e4f0e1; --ink: #1d3322; --meta: #668169; --line: #c7ddc4;
+    --accent: #4f9d6c; --accent-ink: #f6fbf4;
+    --buy: #2f7a4d; --buy-bg: #d7ecda; --wait: #8a7a2a; --wait-bg: #eef0cf; --skip: #7a8a7c; --skip-bg: #e4ebe2;
     --font: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    color-scheme: dark;
+    color-scheme: light;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 76px; }
   body { margin: 0; font: 400 16px/1.6 var(--font); background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
   button { font: inherit; color: inherit; }
-  h1, h2, h3, h4, p, ul, ol { margin: 0; padding: 0; }
+  h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
   ul, ol { list-style: none; }
-  ::selection { background: var(--ink); color: var(--bg); }
-  .final ::selection { background: var(--bg); color: var(--ink); }
-  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px; cursor: pointer; border: 1px solid var(--line); background: transparent; transition: background .15s, border-color .15s; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--ink); transition: background .15s, border-color .15s; }
   .btn:hover { border-color: var(--meta); }
   .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .btn-primary:hover { background: #ffffff; border-color: #ffffff; }
+  .btn-primary:hover { background: #3d8a5a; border-color: #3d8a5a; }
   .btn-lg { padding: 14px 26px; font-size: 16px; }
 
-  /* intro / welcome */
-  .intro { height: 100vh; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; position: sticky; top: 0; z-index: 0; background: var(--bg); padding: clamp(36px, 10vh, 110px) 24px 48px; text-align: center; overflow: hidden; }
-  .intro-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 2.5vh, 22px); will-change: opacity, transform; }
-  .intro-welcome { font-family: var(--font), sans-serif; font-weight: 400; font-size: clamp(1.1rem, 2.4vw, 1.4rem); letter-spacing: .08em; text-transform: uppercase; color: var(--meta); }
-  .intro-logo-ph { width: min(60vw, 26vh, 300px); height: min(60vw, 26vh, 300px); display: flex; align-items: center; justify-content: center; }
-  .intro-logo-ph img { width: 100%; height: 100%; object-fit: contain; }
-  .intro-title { font-family: var(--font), sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; font-size: clamp(3.2rem, min(22vw, 23vh), 13rem); line-height: .95; color: var(--ink); white-space: nowrap; }
-  .scroll-down { position: absolute; left: 50%; bottom: clamp(20px, 5vh, 48px); transform: translateX(-50%); display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); color: var(--ink); animation: bob 2.2s ease-in-out infinite; will-change: opacity; z-index: 1; }
-  .scroll-down:hover { border-color: var(--meta); }
-  .scroll-down svg { width: 20px; height: 20px; }
-  @keyframes bob { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
-
-
-  /* 3D geometric cubes in the intro: white wireframes that keep spinning and drifting while idle */
-  .cubes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  /* 3D geometric cubes: green wireframes that keep spinning and drifting while idle */
+  .cubes { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
   .cube-wrap { position: absolute; width: var(--s); height: var(--s); perspective: 800px; animation: drift var(--fd) ease-in-out infinite alternate; }
   .cube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: spin var(--d) linear infinite; animation-delay: var(--delay); }
-  .face { position: absolute; inset: 0; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.035); box-shadow: 0 0 14px rgba(255,255,255,.12); opacity: .75; }
+  .face { position: absolute; inset: 0; border: 1px solid rgba(47,122,77,.7); background: rgba(47,122,77,.06); box-shadow: 0 0 14px rgba(47,122,77,.18); opacity: .85; }
   .face.front  { transform: translateZ(calc(var(--s) / 2)); }
   .face.back   { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
   .face.right  { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
@@ -69,188 +55,74 @@
   @keyframes spin { from { transform: rotateX(0deg) rotateY(0deg); } to { transform: rotateX(360deg) rotateY(360deg); } }
   @keyframes drift { from { translate: 0 0; } to { translate: 0 -22px; } }
 
-  /* site content scrolls up and over the sticky intro, covering it as the page fades away */
-  .site-content { position: relative; z-index: 1; background: var(--bg); }
+  main, footer { position: relative; z-index: 1; }
 
-  header.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  .top-row { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -.01em; }
-  .brand img { width: 28px; height: 28px; object-fit: contain; }
-  nav { display: flex; gap: 28px; font-size: 14.5px; font-weight: 500; color: var(--meta); }
-  nav a:hover { color: var(--ink); }
+  .top-bar { position: relative; z-index: 1; padding-top: 24px; }
+  .back-pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px 9px 14px; border-radius: 999px; border: 1px solid #4f9d6c; background: transparent; color: #2f7a4d; font-weight: 600; font-size: 14.5px; transition: background .15s, color .15s; }
+  .back-pill svg { width: 16px; height: 16px; }
+  .back-pill:hover { background: #4f9d6c; color: #f6fbf4; }
 
-  /* hero */
   .hero { padding: clamp(40px, 7vw, 88px) 0 clamp(56px, 8vw, 96px); }
-  .hero-grid { display: grid; gap: 48px; align-items: center; }
-  h1 { font-size: clamp(2.5rem, 5.6vw, 4.1rem); line-height: 1.04; letter-spacing: -.035em; font-weight: 800; }
+  h1 { font-size: clamp(2.5rem, 5.6vw, 4.1rem); line-height: 1.04; letter-spacing: -.035em; font-weight: 800; max-width: 18ch; }
   .lede { margin-top: 22px; font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--meta); max-width: 48ch; }
   .cta { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
-  .hero-stat { margin-top: 36px; }
-  .proof { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line); display: grid; gap: 14px; font-size: 14.5px; color: var(--meta); max-width: 460px; }
-  .proof p { display: grid; grid-template-columns: minmax(130px, 165px) 1fr; gap: 12px; }
-  .proof b { color: var(--ink); font-weight: 700; }
-
-  /* extension UI mockups */
-  .browser { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; min-height: 400px; box-shadow: 0 24px 48px -28px rgba(0,0,0,.7); }
-  .bar { height: 42px; display: flex; align-items: center; gap: 12px; padding: 0 14px; border-bottom: 1px solid var(--line); background: var(--bg); }
-  .dots { display: flex; gap: 6px; } .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
-  .url { flex: 1; text-align: center; font-size: 12.5px; color: var(--meta); background: var(--card); border-radius: 6px; padding: 3px 0; }
-  .page { padding: 28px; display: grid; grid-template-columns: 110px 1fr; gap: 20px; max-width: 56%; }
-  .page .img { aspect-ratio: 1; border-radius: 10px; background: var(--line); }
-  .page i { display: block; height: 10px; border-radius: 4px; background: var(--line); margin-bottom: 12px; }
-  .page .buy { height: 34px; width: 120px; border-radius: 8px; background: var(--ink); margin-top: 20px; }
-  .pop-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; font-weight: 800; }
-  .pop-top small { font-weight: 500; color: var(--meta); }
-  .deals li { display: flex; justify-content: space-between; padding: 8px 12px; font-size: 13.5px; }
-  .deals li + li { border-top: 1px solid var(--line); }
-  .deals li span:last-child { font-weight: 700; }
-  .stat { display: flex; align-items: center; gap: 16px; }
-  .stat strong { font-size: clamp(2.4rem, 5vw, 3.2rem); line-height: 1; font-weight: 800; letter-spacing: -.04em; color: var(--ink); white-space: nowrap; }
-  .stat span { color: var(--meta); font-weight: 600; font-size: 15.5px; line-height: 1.4; }
-  .quote { margin-top: 44px; padding: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; display: grid; gap: 16px; }
-  .quote p { font-size: 1.25rem; font-weight: 700; letter-spacing: -.015em; line-height: 1.35; max-width: 34ch; }
-  .caption { margin-top: 12px; font-size: 13px; color: var(--meta); }
 
   section { padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--line); }
   h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.12; letter-spacing: -.025em; font-weight: 800; max-width: 20ch; }
-  .sub { margin-top: 14px; color: var(--meta); max-width: 54ch; }
-  .trio { margin-top: 48px; display: grid; gap: 28px; }
-  .trio h3 { font-size: 1.05rem; margin: 18px 0 4px; font-weight: 700; }
+  h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -.01em; }
 
   .steps { margin-top: 48px; display: grid; gap: 28px; counter-reset: s; }
-  .steps li { counter-increment: s; padding-top: 18px; border-top: 2px solid var(--ink); }
-  .steps li::before { content: "Step " counter(s); display: block; font-size: 14px; font-weight: 700; color: var(--meta); margin-bottom: 8px; }
-  h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -.01em; }
+  .steps li { counter-increment: s; padding-top: 18px; border-top: 2px solid var(--accent); }
+  .steps li::before { content: "Step " counter(s); display: block; font-size: 14px; font-weight: 700; color: var(--buy); margin-bottom: 8px; }
   .steps p { color: var(--meta); font-size: 15.5px; }
 
   .rows { margin-top: 44px; border-top: 1px solid var(--line); }
   .row { display: grid; gap: 6px 40px; padding: 24px 0; border-bottom: 1px solid var(--line); }
-  .row span { color: var(--meta); font-size: 15px; }
+  .row span { color: var(--buy); font-size: 15px; font-weight: 600; }
   .row strong { font-size: 1.2rem; font-weight: 700; letter-spacing: -.015em; line-height: 1.35; }
 
-  .priv { margin-top: 44px; display: grid; gap: 28px; }
-  .priv > div { padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
-  .priv p { color: var(--meta); font-size: 15px; }
   .note { margin-top: 24px; font-size: 14.5px; color: var(--meta); max-width: 62ch; }
 
+  footer { padding: 40px 0 48px; font-size: 14px; color: var(--meta); border-top: 1px solid var(--line); }
+  .foot { display: grid; gap: 24px; }
+  .foot nav { flex-wrap: wrap; gap: 8px 24px; }
+  .foot b { color: var(--ink); }
+
+  section { padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--line); }
+  .priv { margin-top: 44px; display: grid; gap: 28px; }
+  .priv > div { padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .priv h3 { color: var(--buy); }
+  .priv p { color: var(--meta); font-size: 15px; }
   .faq-grid { display: grid; gap: 36px; }
   details { border-bottom: 1px solid var(--line); }
   details:first-of-type { border-top: 1px solid var(--line); }
   summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; font-weight: 600; }
   summary::-webkit-details-marker { display: none; }
-  summary { transition: color .15s; }
-  summary:hover { color: var(--ink); }
-  details[open]:not(.is-closing) summary { color: var(--ink); }
-  summary::after { content: "+"; font-weight: 400; font-size: 22px; line-height: 1; color: var(--meta); transition: transform .26s cubic-bezier(.22, 1, .36, 1), color .15s; }
-  details[open]:not(.is-closing) summary::after { transform: rotate(45deg); color: var(--ink); }
+  summary:hover { color: var(--buy); }
+  summary::after { content: "+"; font-weight: 400; font-size: 22px; line-height: 1; color: var(--meta); transition: transform .26s cubic-bezier(.22, 1, .36, 1); }
+  details[open]:not(.is-closing) summary::after { transform: rotate(45deg); color: var(--buy); }
   details p { padding: 0 0 20px; color: var(--meta); font-size: 15.5px; max-width: 60ch; }
-
-  .final { background: var(--ink); color: var(--bg); border-top: 0; }
-  .final h2 { max-width: 18ch; }
-  .final .sub { color: #3a3a36; }
-  .final .btn-primary { background: var(--bg); color: var(--ink); border-color: var(--bg); }
-  .final .btn-primary:hover { background: #000; }
-
-  footer { padding: 40px 0 48px; font-size: 14px; color: var(--meta); }
-  .foot { display: grid; gap: 24px; }
-  .foot nav { flex-wrap: wrap; gap: 8px 24px; }
-
-  .popup { border: 1px solid var(--line); border-top: 3px solid var(--ink); border-radius: 12px; padding: 0; width: min(380px, calc(100vw - 32px)); max-height: calc(100vh - 100px); overflow: auto; background: var(--card); color: var(--ink); margin: 76px auto auto; box-shadow: 0 24px 48px -20px rgba(0,0,0,.8); }
-  .popup[open] { animation: popIn .2s ease-out; }
-  .popup::backdrop { background: rgba(0,0,0,.6); }
-  @keyframes popIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
-  .popin { padding: 18px 20px 20px; }
-  .popup .pop-top { margin-bottom: 4px; font-size: 15px; }
-  .popup .x { border: 0; background: none; font-size: 24px; line-height: 1; color: var(--meta); cursor: pointer; padding: 0 4px; }
-  .popup .x:hover { color: var(--ink); }
-  .popup label { display: block; font-size: 13px; font-weight: 600; margin-top: 12px; }
-  .popup label span { font-weight: 400; color: var(--meta); }
-  .popup input, .popup select, .popup textarea { width: 100%; margin-top: 6px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font: inherit; font-size: 14px; color: inherit; resize: vertical; }
-  .popup .btn { width: 100%; margin-top: 16px; }
-  .popup .btn:disabled { opacity: .6; cursor: wait; }
-  .res { --v: var(--buy); --vbg: var(--buy-bg); margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
-  .res.wait { --v: var(--wait); --vbg: var(--wait-bg); }
-  .res.skip { --v: var(--skip); --vbg: var(--skip-bg); }
-  .res .badge { margin: 0 0 8px; }
-  .res p { font-size: 14.5px; }
-  .res.err p { color: var(--ink); }
-  .pop-note { margin-top: 14px; font-size: 12.5px; color: var(--meta); line-height: 1.5; }
-  @media (min-width: 760px) { .popup { margin: 76px 24px auto auto; } }
-  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 10px; font-size: 14px; max-width: calc(100vw - 32px); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60; }
-  .toast.show { opacity: 1; }
+  details a { color: var(--buy); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .note { margin-top: 24px; font-size: 14.5px; color: var(--meta); max-width: 62ch; }
 
   @media (min-width: 900px) {
-    .hero-grid { grid-template-columns: .95fr 1.05fr; gap: 56px; }
-    .trio { grid-template-columns: repeat(3, 1fr); }
-    .steps { grid-template-columns: repeat(3, 1fr); gap: 40px; }
-    .row { grid-template-columns: 1fr 1.4fr; align-items: baseline; }
     .priv { grid-template-columns: repeat(3, 1fr); }
     .faq-grid { grid-template-columns: .8fr 1.2fr; gap: 72px; }
+    .steps { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .row { grid-template-columns: 1fr 1.4fr; align-items: baseline; }
     .foot { grid-template-columns: 1fr auto; align-items: start; }
   }
-  @media (max-width: 760px) {
-    nav.main { display: none; }
-    .page { max-width: 100%; opacity: .6; }
-    .browser .xp { position: relative; top: auto; right: auto; margin: -70px 16px 16px auto; width: calc(100% - 32px); }
-  }
-
-  /* real extension UI (copied from the extension's popup.css) */
-  .badge { display: inline-block; margin: 10px 0 8px; padding: 4px 13px; border-radius: 999px; font-weight: 800; background: var(--vbg); color: var(--v); border: 1px solid var(--line); }
-  .deals { margin-top: 12px; border: 1px solid var(--line); border-radius: 16px; }
-  .xp { width: 100%; max-width: 380px; background: linear-gradient(180deg, #1b1b19, #121210); border-radius: 26px; box-shadow: 0 16px 36px -16px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.05); padding-bottom: 6px; font-size: 14px; line-height: 1.5; }
-  .xp-top { display: flex; align-items: center; gap: 8px; padding: 14px 18px 10px; }
-  .xp-top img { width: 28px; height: 28px; border-radius: 9px; } .xp-top b { font-weight: 800; font-size: 19px; } .xp-top small { margin-left: auto; font-size: 12px; color: var(--meta); }
-  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0 14px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: #0f0f0d; }
-  .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 2px 6px; border-radius: 999px; font-size: 11px; line-height: 1; font-weight: 700; color: var(--meta); }
-  .tab svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  .tab.on { background: var(--ink); color: var(--bg); box-shadow: 0 4px 12px -4px rgba(0,0,0,.6); }
-  .xpan { padding: 16px 18px 20px; }
-  .vd { --v: var(--buy); --vbg: var(--buy-bg); background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--v); border-radius: 26px; padding: 18px 20px; box-shadow: 0 18px 36px -22px rgba(0,0,0,.8); font-size: 14px; line-height: 1.5; text-align: left; }
-  .vd.wait { --v: var(--wait); --vbg: var(--wait-bg); border-top-style: dashed; } .vd.skip { --v: var(--skip); --vbg: var(--skip-bg); border-top-style: dotted; }
-  .vt { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; font-weight: 800; } .vt small { font-weight: 500; color: var(--meta); font-size: 13px; }
-  .vd h3 { font-size: 1.05rem; margin: 0; } .vd p { color: var(--meta); font-size: 13.5px; }
-  .deals li small { display: block; color: var(--meta); font-size: 12px; } .deals .amt { font-weight: 700; white-space: nowrap; }
-  .xrow { display: flex; gap: 8px; margin-top: 14px; } .xrow span { padding: 8px 14px; border-radius: 14px; border: 1px solid var(--line); font-size: 13px; font-weight: 600; } .xrow span:first-child { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-  .xl { display: block; font-size: 13px; font-weight: 600; } .xl + .xl { margin-top: 12px; }
-  .xi { display: block; margin-top: 6px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); font-weight: 400; font-size: 14px; }
-  .xb { display: block; margin-top: 14px; text-align: center; padding: 11px; border-radius: 14px; background: var(--ink); color: var(--bg); font-weight: 600; box-shadow: 0 6px 16px -8px rgba(0,0,0,.6); }
-  .steps .xp { margin-top: 20px; } .steps .xpan { padding: 16px 16px 14px; } .steps .xp h3 { margin: 0 0 4px; font-size: 1.15rem; } .steps .xp .sm { font-size: 12.5px; color: var(--meta); margin-bottom: 12px; }
-  .browser { min-height: 580px; } .browser .xp { position: absolute; top: 58px; right: 16px; width: 340px; }
-  .inst { margin-top: 18px; font-size: 14.5px; color: var(--meta); } .inst a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .popup[open] { animation: none; } .scroll-down { animation: none; } .cube, .cube-wrap { animation: none !important; } }
-  /* 3D geometric cubes in the intro: white wireframes that keep spinning and drifting while idle */
-  .cubes { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-  .cube-wrap { position: absolute; width: var(--s); height: var(--s); perspective: 800px; animation: drift var(--fd) ease-in-out infinite alternate; }
-  .cube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: spin var(--d) linear infinite; animation-delay: var(--delay); }
-  .face { position: absolute; inset: 0; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.035); box-shadow: 0 0 14px rgba(255,255,255,.12); opacity: .75; }
-  .face.front  { transform: translateZ(calc(var(--s) / 2)); }
-  .face.back   { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
-  .face.right  { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
-  .face.left   { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
-  .face.top    { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
-  .face.bottom { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
-  @keyframes spin { from { transform: rotateX(0deg) rotateY(0deg); } to { transform: rotateX(360deg) rotateY(360deg); } }
-  @keyframes drift { from { translate: 0 0; } to { translate: 0 -22px; } }
-
-  /* keep page content above the fixed cube background */
-  main, footer { position: relative; z-index: 1; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .cube, .cube-wrap { animation: none !important; } }
 </style>
 </head>
 <body>
 <div class="cubes" id="cubes" aria-hidden="true"></div>
 
-<header class="top" id="top">
-  <div class="wrap top-row">
-    <a class="brand" href="index.html" aria-label="Buryit home"><img src="buryit.png" alt="" width="28" height="28">Buryit</a>
-    <nav class="main" aria-label="Primary">
-      <a href="index.html#answers">Verdicts</a>
-      <a href="index.html#how">How it works</a>
-      <a href="install.html">Install</a>
-      <a href="index.html#faq">FAQ</a>
-    </nav>
-    <a class="btn" href="/install?dl=1">Download</a>
+<div class="top-bar">
+  <div class="wrap">
+    <a class="back-pill" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to site</a>
   </div>
-</header>
+</div>
 
 <main>
   <div class="hero">
@@ -288,14 +160,45 @@
       <p class="note">You pay your AI provider directly for what you use. Some providers offer free usage. Buryit is not financial advice.</p>
     </div>
   </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <h2>Here's exactly where your data goes</h2>
+      <div class="priv">
+        <div><h3>Stays on your device</h3><p>Your purchase history, your API key, and the prices Buryit finds. Prices are read in your own browser, in a background tab that closes itself.</p></div>
+        <div><h3>Goes to your AI provider</h3><p>To write a verdict, Buryit sends the item, its price, that person’s recent purchases and store prices to the provider you chose. Their privacy policy applies.</p></div>
+        <div><h3>Never sent to Buryit</h3><p>There’s no Buryit account and nothing is uploaded to us. Settings has a button that removes all your data and takes back site access.</p></div>
+      </div>
+      <p class="note">You pick the provider, so you decide who sees this. Read their privacy policy to make sure you're comfortable.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq-grid">
+      <h2>Still wondering?</h2>
+      <div>
+        <details><summary>Is Buryit really free?</summary><p>Yes. You pay your AI provider directly for what you use, and some providers offer free usage.</p></details>
+        <details><summary>How do I install it?</summary><p>Press Download. Buryit comes as a zip. Unzip it, open your browser’s extensions page, turn on Developer mode and choose Load unpacked. The <a href="install.html">install guide</a> walks you through it in about two minutes.</p></details>
+        <details><summary>Do I need to be technical to set it up?</summary><p>No. Follow the install guide, then paste one key from your AI provider and pick a model from the list. After that, you type an item and a price.</p></details>
+        <details><summary>Will it slow down my shopping?</summary><p>It takes seconds, and it’s optional. Open it only when you’re tempted.</p></details>
+        <details><summary>What if the verdict is wrong?</summary><p>You’re always in charge. Buryit is a second opinion, not a lock on your wallet.</p></details>
+        <details><summary>Can more than one person use it?</summary><p>Yes. Add people in Settings. Each one has their own purchase log, and when there’s more than one, Buryit asks who a check is for.</p></details>
+        <details><summary>Which AI providers can I use?</summary><p>Groq, OpenAI, Anthropic, Google Gemini, OpenRouter, or any provider with an OpenAI-compatible API. Buryit loads the model list from the provider, and you can switch any time.</p></details>
+        <details><summary>Where does the price data come from?</summary><p>Buryit searches Google Shopping and Amazon.ae from inside your own browser, then closes the tabs. It only recommends trusted stores. Price search works with AED prices.</p></details>
+        <details><summary>Why did Buryit ask me about a page?</summary><p>Buryit spotted a product page on your device. It only reads the name and price if you tap Yes. You can mute a site, or turn prompts off in Settings.</p></details>
+        <details><summary>Which browsers work?</summary><p>Chrome, Edge, and Brave on a computer.</p></details>
+        <details><summary>Is this financial advice?</summary><p>No.</p></details>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <div><b style="color:var(--ink)">Buryit</b><br>Not financial advice, just a second opinion.<br><span id="year"></span></div>
-    <nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#answers">Verdicts</a><a href="install.html">Install</a><a href="index.html#privacy">Privacy</a><a href="index.html#faq">FAQ</a></nav>
+    <div><b>Buryit</b><br>Not financial advice, just a second opinion.<br><span id="year"></span></div>
   </div>
 </footer>
+
 <script>document.getElementById('year').textContent = '\u00A9 ' + new Date().getFullYear();</script>
 <script>
 (function () {
@@ -322,6 +225,27 @@
     }).join('');
   }
 
+  // FAQ: animate each answer open and closed, like the main page.
+  Array.prototype.forEach.call(document.querySelectorAll('#faq details'), function (d) {
+    var sum = d.querySelector('summary'), body = d.querySelector('p'), anim = null;
+    sum.addEventListener('click', function (e) {
+      if (!body.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      e.preventDefault();
+      if (anim) anim.cancel();
+      var opening = !d.open || d.classList.contains('is-closing');
+      d.classList.remove('is-closing');
+      if (opening) d.open = true; else d.classList.add('is-closing');
+      var h = body.offsetHeight, pb = getComputedStyle(body).paddingBottom;
+      var full = { height: h + 'px', paddingBottom: pb, opacity: 1 }, none = { height: '0px', paddingBottom: '0px', opacity: 0 };
+      body.style.overflow = 'hidden';
+      anim = body.animate(opening ? [none, full] : [full, none], { duration: 260, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: opening ? 'none' : 'forwards' });
+      anim.onfinish = function () {
+        body.style.overflow = '';
+        if (!opening) { d.open = false; d.classList.remove('is-closing'); }
+      };
+      anim.oncancel = function () { body.style.overflow = ''; };
+    });
+  });
 })();
 </script>
 </body>
