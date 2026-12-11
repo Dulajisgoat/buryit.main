@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -19,13 +19,43 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* Light mode is the default. Dark mode is enabled with data-theme="dark" on <html>. */
   :root {
-    --bg: #0a0a0a; --card: #161614; --ink: #f5f5f3; --meta: #9b9b96; --line: #2b2b28;
-    --accent: #f5f5f3; --accent-ink: #0a0a0a;
-    --buy: #f5f5f3; --buy-bg: #1d1d1a; --wait: #c7c7c0; --wait-bg: #1a1a18; --skip: #6f6f6a; --skip-bg: #151513;
+    --bg: #f1f7ef; --card: #e4f0e1; --ink: #1d3322; --meta: #668169; --line: #c7ddc4;
+    --accent: #4f9d6c; --accent-ink: #f6fbf4;
+    --buy: #2f7a4d; --buy-bg: #d7ecda; --wait: #8a7a2a; --wait-bg: #eef0cf; --skip: #7a8a7c; --skip-bg: #e4ebe2;
     --font: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c1510; --card: #15211a; --ink: #eaf5ec; --meta: #8fae96; --line: #25382b;
+    --accent: #6fbf8a; --accent-ink: #0c1510;
+    --buy: #eaf5ec; --buy-bg: #1b2b20; --wait: #d8d6a0; --wait-bg: #22261a; --skip: #7d9482; --skip-bg: #16201a;
     color-scheme: dark;
   }
+
+  /* theme toggle: CSS-drawn moon (switch to dark) and sun (switch to light) */
+  .theme-toggle { width: 40px; height: 40px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--line); background: transparent; cursor: pointer; padding: 0; transition: border-color .15s; }
+  .theme-toggle:hover { border-color: var(--meta); }
+  /* Icons are drawn in CSS in the page's green. Light mode shows a sun; dark mode shows a moon. */
+  .theme-toggle { border-color: #4f9d6c; }
+  .theme-toggle:hover { border-color: #2f7a4d; }
+  .theme-icon { --icon: #2f7a4d; position: relative; display: block; width: 18px; height: 18px; }
+  .theme-icon::before, .theme-icon::after { content: ""; position: absolute; }
+  /* sun: a solid core (::before) and eight short rays (::after), with the rays masked to a ring */
+  .theme-icon::before { left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--icon); }
+  .theme-icon::after { inset: 0; background: repeating-conic-gradient(var(--icon) 0deg 14deg, transparent 14deg 45deg);
+    -webkit-mask: radial-gradient(circle closest-side, transparent 6.5px, #000 6.5px); mask: radial-gradient(circle closest-side, transparent 6.5px, #000 6.5px); }
+  /* moon: a filled disc with an offset disc in the page background, leaving a crescent */
+  :root[data-theme="dark"] .theme-icon { --icon: #6fbf8a; }
+  :root[data-theme="dark"] .theme-icon::before { left: 2px; top: 2px; width: 14px; height: 14px; margin: 0; }
+  :root[data-theme="dark"] .theme-icon::after { left: 7px; top: 0; width: 12px; height: 12px; inset: auto; border-radius: 50%; background: var(--bg); -webkit-mask: none; mask: none; }
+  :root[data-theme="dark"] .theme-toggle { border-color: #6fbf8a; }
+  /* switching animation: the icon spins in and the page colours fade */
+  .theme-icon.spin { animation: iconSpin .5s cubic-bezier(.22, 1, .36, 1); }
+  @keyframes iconSpin { from { opacity: 0; transform: rotate(-120deg) scale(.5); } to { opacity: 1; transform: none; } }
+  html.theme-fade, html.theme-fade * { transition: background-color .4s ease, color .4s ease, border-color .4s ease !important; }
+  .theme-toggle { transition: border-color .3s ease, background-color .3s ease; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 76px; }
   body { margin: 0; font: 400 16px/1.6 var(--font); background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
@@ -41,7 +71,7 @@
   .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px; cursor: pointer; border: 1px solid var(--line); background: transparent; transition: background .15s, border-color .15s; }
   .btn:hover { border-color: var(--meta); }
   .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .btn-primary:hover { background: #ffffff; border-color: #ffffff; }
+  .btn-primary:hover { background: #3d8a5a; border-color: #3d8a5a; }
   .btn-lg { padding: 14px 26px; font-size: 16px; }
 
   /* intro / welcome */
@@ -61,7 +91,7 @@
   .cubes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
   .cube-wrap { position: absolute; width: var(--s); height: var(--s); perspective: 800px; animation: drift var(--fd) ease-in-out infinite alternate; }
   .cube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: spin var(--d) linear infinite; animation-delay: var(--delay); }
-  .face { position: absolute; inset: 0; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.035); box-shadow: 0 0 14px rgba(255,255,255,.12); opacity: .75; }
+  .face { position: absolute; inset: 0; border: 1px solid rgba(47,122,77,.7); background: rgba(47,122,77,.06); box-shadow: 0 0 14px rgba(47,122,77,.18); opacity: .85; }
   .face.front  { transform: translateZ(calc(var(--s) / 2)); }
   .face.back   { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
   .face.right  { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
@@ -102,14 +132,14 @@
   .page .img { display: flex; align-items: center; justify-content: center; }
   .css-shoe { position: relative; width: 74%; aspect-ratio: 1.7; transform: rotate(-14deg); }
   .css-shoe span { position: absolute; display: block; }
-  .cs-upper { left: 4%; right: 22%; top: 14%; bottom: 36%; background: linear-gradient(160deg, #f5f5f3, #b9b9b4); border-radius: 46% 40% 14% 14% / 60% 60% 24% 24%; }
-  .cs-collar { left: 4%; width: 26%; top: 4%; bottom: 40%; background: #2a2a28; border-radius: 50% 50% 30% 30%; }
-  .cs-toe { right: 0; top: 30%; width: 34%; bottom: 34%; background: #e6e6e1; border-radius: 0 60% 60% 0 / 0 50% 50% 0; }
-  .cs-lace { width: 2px; height: 26%; background: #2a2a28; border-radius: 2px; left: 38%; top: 22%; transform: rotate(-18deg); }
+  .cs-upper { left: 4%; right: 22%; top: 14%; bottom: 36%; background: linear-gradient(160deg, #ffffff, #b8d9bf); border-radius: 46% 40% 14% 14% / 60% 60% 24% 24%; }
+  .cs-collar { left: 4%; width: 26%; top: 4%; bottom: 40%; background: #2f7a4d; border-radius: 50% 50% 30% 30%; }
+  .cs-toe { right: 0; top: 30%; width: 34%; bottom: 34%; background: #dcefe0; border-radius: 0 60% 60% 0 / 0 50% 50% 0; }
+  .cs-lace { width: 2px; height: 26%; background: #1d3322; border-radius: 2px; left: 38%; top: 22%; transform: rotate(-18deg); }
   .cs-lace.l2 { left: 48%; top: 32%; }
   .cs-lace.l3 { left: 58%; top: 42%; }
-  .cs-stripe { left: 14%; right: 26%; top: 56%; height: 4px; background: #2a2a28; border-radius: 4px; opacity: .8; }
-  .cs-sole { left: 0; right: 0; bottom: 4%; height: 22%; background: #3a3a37; border-radius: 999px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.35); }
+  .cs-stripe { left: 14%; right: 26%; top: 56%; height: 4px; background: #4f9d6c; border-radius: 4px; opacity: .9; }
+  .cs-sole { left: 0; right: 0; bottom: 4%; height: 22%; background: #2a5c3e; border-radius: 999px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.2); }
   .page i { display: block; height: 10px; border-radius: 4px; background: var(--line); margin-bottom: 12px; }
   .pdp-name { font-weight: 800; font-size: 17px; letter-spacing: -.01em; }
   .pdp-meta { margin-top: 2px; font-size: 12.5px; color: var(--meta); }
@@ -164,9 +194,9 @@
 
   .final { background: var(--ink); color: var(--bg); border-top: 0; }
   .final h2 { max-width: 18ch; }
-  .final .sub { color: #3a3a36; }
+  .final .sub { color: #b9ceb9; }
   .final .btn-primary { background: var(--bg); color: var(--ink); border-color: var(--bg); }
-  .final .btn-primary:hover { background: #000; }
+  .final .btn-primary:hover { background: #dcecd8; border-color: #dcecd8; }
 
   footer { padding: 40px 0 48px; font-size: 14px; color: var(--meta); }
   .foot { display: grid; gap: 24px; }
@@ -212,15 +242,15 @@
   }
 
   /* real extension UI (copied from the extension's popup.css) */
-  .badge { display: inline-block; margin: 10px 0 8px; padding: 4px 13px; border-radius: 999px; font-weight: 800; background: var(--vbg); color: var(--v); border: 1px solid var(--line); }
+  .badge { display: inline-block; margin: 10px 0 8px; padding: 4px 13px; border-radius: 999px; font-weight: 800; background: #ffffff; color: var(--v); border: 1px solid var(--line); }
   .deals { margin-top: 12px; border: 1px solid var(--line); border-radius: 16px; }
-  .xp { width: 100%; max-width: 380px; background: linear-gradient(180deg, #1b1b19, #121210); border-radius: 26px; box-shadow: 0 16px 36px -16px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.05); padding-bottom: 6px; font-size: 14px; line-height: 1.5; }
+  .xp { width: 100%; max-width: 380px; background: linear-gradient(180deg, #16241a, #0f1a12); border-radius: 26px; box-shadow: 0 16px 36px -16px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.05); padding-bottom: 6px; font-size: 14px; line-height: 1.5; color: #f1f7ef; }
   .xp-top { display: flex; align-items: center; gap: 8px; padding: 14px 18px 10px; }
-  .xp-top img { width: 28px; height: 28px; box-sizing: border-box; padding: 4px; object-fit: contain; border-radius: 9px; background: var(--card); border: 1px solid var(--line); } .xp-top b { font-weight: 800; font-size: 19px; } .xp-top small { margin-left: auto; font-size: 12px; color: var(--meta); }
-  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0 14px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: #0f0f0d; }
-  .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 2px 6px; border-radius: 999px; font-size: 11px; line-height: 1; font-weight: 700; color: var(--meta); }
+  .xp-top img { width: 28px; height: 28px; box-sizing: border-box; padding: 4px; object-fit: contain; border-radius: 9px; background: var(--card); border: 1px solid var(--line); } .xp-top b { font-weight: 800; font-size: 19px; } .xp-top small { margin-left: auto; font-size: 12px; color: #9fc0a3; }
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0 14px; padding: 4px; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; background: #0d160f; }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 2px 6px; border-radius: 999px; font-size: 11px; line-height: 1; font-weight: 700; color: #8fae93; }
   .tab svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  .tab.on { background: var(--ink); color: var(--bg); box-shadow: 0 4px 12px -4px rgba(0,0,0,.6); }
+  .tab.on { background: var(--accent); color: var(--accent-ink); box-shadow: 0 4px 12px -4px rgba(0,0,0,.6); }
   .xpan { padding: 16px 18px 20px; }
   .vd { --v: var(--buy); --vbg: var(--buy-bg); background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--v); border-radius: 26px; padding: 18px 20px; box-shadow: 0 18px 36px -22px rgba(0,0,0,.8); font-size: 14px; line-height: 1.5; text-align: left; }
   .vd.wait { --v: var(--wait); --vbg: var(--wait-bg); border-top-style: dashed; } .vd.skip { --v: var(--skip); --vbg: var(--skip-bg); border-top-style: dotted; }
@@ -231,6 +261,13 @@
   .xl { display: block; font-size: 13px; font-weight: 600; } .xl + .xl { margin-top: 12px; }
   .xi { display: block; margin-top: 6px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); font-weight: 400; font-size: 14px; }
   .xb { display: block; margin-top: 14px; text-align: center; padding: 11px; border-radius: 14px; background: var(--ink); color: var(--bg); font-weight: 600; box-shadow: 0 6px 16px -8px rgba(0,0,0,.6); }
+  .steps .xp .vd { background: linear-gradient(180deg, #16241a, #0f1a12); color: #f1f7ef; box-shadow: 0 0 0 1px rgba(255,255,255,.05); }
+  .steps .xp .vd h3 { color: #f1f7ef; }
+  .steps .xp .vd p, .steps .xp .vd .vt small { color: #9fc0a3; }
+  .steps .xp .vd .vt b { color: #f1f7ef; }
+  .steps .xp .vd .deals { border-color: rgba(255,255,255,.1); }
+  .steps .xp .vd .deals li + li { border-top-color: rgba(255,255,255,.1); }
+  .steps .xp .vd .deals .amt { color: #f1f7ef; }
   .steps .xp { margin-top: 20px; } .steps .xpan { padding: 16px 16px 14px; } .steps .xp h3 { margin: 0 0 4px; font-size: 1.15rem; } .steps .xp .sm { font-size: 12.5px; color: var(--meta); margin-bottom: 12px; }
   .browser { min-height: 580px; } .browser .xp { position: absolute; top: 58px; right: 16px; width: 340px; }
   .inst { margin-top: 18px; font-size: 14.5px; color: var(--meta); } .inst a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
@@ -265,7 +302,10 @@
       <a href="#benefits">Benefits</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <button type="button" class="btn" data-launch>Launch App</button>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="theme-icon" aria-hidden="true"></span></button>
+      <button type="button" class="btn" data-launch>Launch App</button>
+    </div>
   </div>
 </header>
 
@@ -401,6 +441,27 @@
   var MODELS = { groq: 'llama-3.3-70b-versatile', openai: 'gpt-4o-mini', anthropic: 'claude-haiku-5-5' }; // update if a provider retires a model
   var ENDPOINTS = { groq: 'https://api.groq.com/openai/v1/chat/completions', openai: 'https://api.openai.com/v1/chat/completions' };
   var SYSTEM = 'You are Buryit, a calm shopping advisor. Decide whether the user should buy, wait, or skip an item. Use their recent purchases to check if they already own something similar and how long ago they bought it. Reply with JSON only: {"verdict":"buy"|"wait"|"skip","reason":"one or two plain sentences"}. Use "wait" when the need is real but they should compare prices or give it time.';
+  // Theme: light by default, dark on request. The choice is remembered in this browser.
+  var root = document.documentElement, themeBtn = document.getElementById('themeToggle');
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    var label = t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    themeBtn.setAttribute('aria-label', label); themeBtn.setAttribute('title', label);
+  }
+  var savedTheme = null; try { savedTheme = localStorage.getItem('buryit.theme'); } catch (e) {}
+  applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    // fade the page colours and spin the icon in, then clear the animation classes
+    root.classList.add('theme-fade');
+    var icon = themeBtn.querySelector('.theme-icon');
+    icon.classList.remove('spin'); void icon.offsetWidth; icon.classList.add('spin');
+    clearTimeout(themeBtn._fadeTimer);
+    themeBtn._fadeTimer = setTimeout(function () { root.classList.remove('theme-fade'); icon.classList.remove('spin'); }, 550);
+    applyTheme(next);
+    try { localStorage.setItem('buryit.theme', next); } catch (e) {}
+  });
+
   var pop = document.getElementById('popup'), form = document.getElementById('analyzer'), out = document.getElementById('out'), goBtn = document.getElementById('goBtn');
   var fItem = document.getElementById('fItem'), fPrice = document.getElementById('fPrice'), fHist = document.getElementById('fHist'), fProv = document.getElementById('fProv'), fKey = document.getElementById('fKey');
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
