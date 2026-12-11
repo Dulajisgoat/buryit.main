@@ -278,7 +278,15 @@
   }
   .xp, .steps .xp, .steps .xp *, .vd, .vd * { color: var(--text-red) !important; }
   .vd .badge { color: var(--v) !important; }
-  .vd.skip .badge, .vd.skip .badge * { color: var(--v) !important; }
+
+  /* Desk lamp (skip) card: the circled title, Skip badge and description in solid red */
+  .vd.skip, .vd.skip * { color: #b71c1c !important; }
+  .vd.skip h3 { font-weight: 800; }
+  .vd.skip .badge { color: #b71c1c !important; border: 2px solid #b71c1c; background: #fde0e0; }
+  .vd.skip p { color: #b71c1c !important; font-weight: 600; }
+  :root[data-theme="dark"] .vd.skip, :root[data-theme="dark"] .vd.skip * { color: #ff6b6b !important; }
+  :root[data-theme="dark"] .vd.skip .badge { color: #ff6b6b !important; border-color: #ff6b6b; background: #3a1818; }
+
   .theme-toggle, .scroll-down, .scroll-down svg { color: var(--text-red) !important; border-color: var(--text-red) !important; }
   .theme-icon { --icon: var(--text-red) !important; }
   .tab.on, .tab.on * { color: var(--accent-ink) !important; }
