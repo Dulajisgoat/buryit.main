@@ -1,71 +1,58 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Buryit: Buy less on impulse. Pay less when you do.</title>
-<meta name="description" content="Buryit is a free browser extension that checks your past purchases and compares store prices, then tells you to buy, wait, or skip. Bring your own AI key (Groq, OpenAI, Anthropic, Gemini, OpenRouter). Your history stays on your device.">
-<meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="Buryit: Buy less on impulse. Pay less when you do.">
-<meta property="og:description" content="A second opinion before every online purchase.">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Replace your whole existing <style>...</style> block with this one.
+     Also change in <head>:  <meta name="theme-color" content="#000000">
+     Nothing else (HTML content, JS, animations) needs to change. -->
 <style>
-  /* Palette taken from the Buryit squirrel logo. */
+  /* Emerald on black. Same structure and motion as before, recoloured. */
   :root {
-    --bg: #ffffff;          /* page background: white */
-    --card: #f0f8f3;        /* soft green tint for cards and mockups */
-    --logo: #4f9b6c;        /* logo green: accents, buttons, cubes */
-    --logo-hover: #3f8559;
-    --ink: #1f4f36;         /* deep green: headings and body text */
-    --meta: #5a8a70;        /* muted green: secondary text */
-    --line: #cfe6d8;        /* green hairlines */
-    --logo-tint: #dcefe3;   /* pale green for active tabs and chips */
+    --bg: #000000;           /* page background: true black */
+    --raise: #0a0f0c;        /* raised surfaces: mockups, inputs, popup */
+    --card: #0d1511;         /* cards and mockup frames */
+    --logo: #10b981;         /* emerald: accents, buttons, cubes */
+    --logo-hover: #34d399;
+    --ink: #e9f5ee;          /* main text */
+    --meta: #86a595;         /* secondary text */
+    --line: #1a2a21;         /* hairlines */
+    --logo-tint: rgba(16,185,129,.14);
+    --on-logo: #012a1b;      /* text on emerald buttons */
+    --wait: #6ee7b7;         /* wait verdict: light mint */
+    --skip: #2f7d5e;         /* skip verdict: deep emerald */
     --font: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    color-scheme: light;
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--bg); }
   body { margin: 0; font: 400 16px/1.6 var(--font); background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
   button { font: inherit; color: inherit; }
   h1, h2, h3, h4, p, ul, ol { margin: 0; padding: 0; }
   ul, ol { list-style: none; }
-  ::selection { background: var(--logo); color: #ffffff; }
+  ::selection { background: var(--logo); color: var(--on-logo); }
   :focus-visible { outline: 2px solid var(--logo); outline-offset: 3px; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px; cursor: pointer; border: 1px solid var(--line); background: #ffffff; color: var(--ink); transition: background .15s, border-color .15s; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px; cursor: pointer; border: 1px solid var(--line); background: var(--raise); color: var(--ink); transition: background .15s, border-color .15s, box-shadow .15s; }
   .btn:hover { border-color: var(--logo); }
-  .btn-primary { background: var(--logo); border-color: var(--logo); color: #ffffff; }
-  .btn-primary:hover { background: var(--logo-hover); border-color: var(--logo-hover); }
+  .btn-primary { background: var(--logo); border-color: var(--logo); color: var(--on-logo); box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+  .btn-primary:hover { background: var(--logo-hover); border-color: var(--logo-hover); box-shadow: 0 0 28px -4px rgba(16,185,129,.55); }
   .btn-lg { padding: 14px 26px; font-size: 16px; }
 
-  /* intro: a white screen with the logo, title and green cubes */
-  .intro { height: 100vh; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; position: sticky; top: 0; z-index: 0; background: var(--bg); padding: clamp(24px, 6vh, 110px) 24px 48px; text-align: center; overflow: hidden; }
+  /* intro: black screen, emerald glow, wireframe cubes */
+  .intro { height: 100vh; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; position: sticky; top: 0; z-index: 0; background: radial-gradient(ellipse 60% 50% at 50% 38%, rgba(16,185,129,.16), transparent 70%), var(--bg); padding: clamp(24px, 6vh, 110px) 24px 48px; text-align: center; overflow: hidden; }
   .intro-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 2.5vh, 22px); will-change: opacity, transform; }
   .intro-welcome { font-weight: 400; font-size: clamp(1.1rem, 2.4vw, 1.4rem); letter-spacing: .08em; text-transform: uppercase; color: var(--meta); }
   .intro-logo-ph { width: min(70vw, 40vh, 460px); height: min(70vw, 40vh, 460px); display: flex; align-items: center; justify-content: center; }
   .intro-logo-ph img { width: 100%; height: 100%; object-fit: contain; }
-  .intro-title { font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; font-size: clamp(3.2rem, min(21vw, 30vh), 17rem); line-height: .95; color: var(--logo); white-space: nowrap; margin-top: clamp(12px, 3vh, 40px); }
+  .intro-title { font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; font-size: clamp(3.2rem, min(21vw, 30vh), 17rem); line-height: .95; color: var(--logo); white-space: nowrap; margin-top: clamp(12px, 3vh, 40px); text-shadow: 0 0 60px rgba(16,185,129,.35); }
   .scroll-down { position: absolute; left: 50%; bottom: clamp(20px, 5vh, 48px); transform: translateX(-50%); display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--logo); color: var(--logo); animation: bob 2.2s ease-in-out infinite; will-change: opacity; z-index: 1; }
   .scroll-down:hover { background: var(--logo-tint); }
   .scroll-down svg { width: 20px; height: 20px; }
   @keyframes bob { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
 
-  /* 3D geometric cubes in green wireframe */
+  /* 3D wireframe cubes, emerald */
   .cubes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
   .cube-wrap { position: absolute; width: var(--s); height: var(--s); perspective: 800px; animation: drift var(--fd) ease-in-out infinite alternate; }
   .cube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: spin var(--d) linear infinite; animation-delay: var(--delay); }
-  .face { position: absolute; inset: 0; border: 1px solid rgba(79,155,108,.7); background: rgba(79,155,108,.07); box-shadow: 0 0 14px rgba(79,155,108,.18); opacity: .9; }
+  .face { position: absolute; inset: 0; border: 1px solid rgba(16,185,129,.75); background: rgba(16,185,129,.05); box-shadow: 0 0 18px rgba(16,185,129,.28), inset 0 0 12px rgba(16,185,129,.08); opacity: .9; }
   .face.front  { transform: translateZ(calc(var(--s) / 2)); }
   .face.back   { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
   .face.right  { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
@@ -77,7 +64,7 @@
 
   .site-content { position: relative; z-index: 1; background: var(--bg); }
 
-  header.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, #ffffff 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  header.top { position: sticky; top: 0; z-index: 20; background: rgba(0,0,0,.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
   .top-row { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -.01em; color: var(--logo); }
   .brand img { width: 28px; height: 28px; object-fit: contain; }
@@ -85,9 +72,9 @@
   nav a:hover { color: var(--logo); }
 
   /* hero */
-  .hero { padding: clamp(40px, 7vw, 88px) 0 clamp(56px, 8vw, 96px); }
+  .hero { padding: clamp(40px, 7vw, 88px) 0 clamp(56px, 8vw, 96px); background: radial-gradient(ellipse 50% 40% at 85% 20%, rgba(16,185,129,.09), transparent 70%); }
   .hero-grid { display: grid; gap: 48px; align-items: center; }
-  h1 { font-size: clamp(2.5rem, 5.6vw, 4.1rem); line-height: 1.04; letter-spacing: -.035em; font-weight: 800; color: var(--ink); }
+  h1 { font-size: clamp(2.5rem, 5.6vw, 4.1rem); line-height: 1.04; letter-spacing: -.035em; font-weight: 800; color: #ffffff; }
   .lede { margin-top: 22px; font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--meta); max-width: 48ch; }
   .cta { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
   .hero-stat { margin-top: 36px; }
@@ -99,31 +86,31 @@
   .proof b { color: var(--ink); font-weight: 700; }
 
   /* extension UI mockups */
-  .browser { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; min-height: 580px; box-shadow: 0 24px 48px -28px rgba(31,79,54,.35); }
-  .bar { height: 42px; display: flex; align-items: center; gap: 12px; padding: 0 14px; border-bottom: 1px solid var(--line); background: #ffffff; }
-  .dots { display: flex; gap: 6px; } .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .browser { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; min-height: 580px; box-shadow: 0 30px 60px -30px rgba(16,185,129,.28), 0 0 0 1px rgba(16,185,129,.05); }
+  .bar { height: 42px; display: flex; align-items: center; gap: 12px; padding: 0 14px; border-bottom: 1px solid var(--line); background: var(--raise); }
+  .dots { display: flex; gap: 6px; } .dots i { width: 9px; height: 9px; border-radius: 50%; background: #24382d; }
   .url { flex: 1; text-align: center; font-size: 12.5px; color: var(--meta); background: var(--card); border-radius: 6px; padding: 3px 0; }
-  .page { padding: 28px; display: grid; grid-template-columns: 110px 1fr; gap: 20px; max-width: 56%; background: #ffffff; }
+  .page { padding: 28px; display: grid; grid-template-columns: 110px 1fr; gap: 20px; max-width: 56%; background: var(--raise); }
   .page .img { aspect-ratio: 1; border-radius: 10px; background: var(--card); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
   .css-shoe { position: relative; width: 74%; aspect-ratio: 1.7; transform: rotate(-14deg); }
   .css-shoe span { position: absolute; display: block; }
-  .cs-upper { left: 4%; right: 22%; top: 14%; bottom: 36%; background: linear-gradient(160deg, #ffffff, #cfe6d8); border-radius: 46% 40% 14% 14% / 60% 60% 24% 24%; }
+  .cs-upper { left: 4%; right: 22%; top: 14%; bottom: 36%; background: linear-gradient(160deg, #e9f5ee, #6f9c85); border-radius: 46% 40% 14% 14% / 60% 60% 24% 24%; }
   .cs-collar { left: 4%; width: 26%; top: 4%; bottom: 40%; background: var(--logo); border-radius: 50% 50% 30% 30%; }
-  .cs-toe { right: 0; top: 30%; width: 34%; bottom: 34%; background: #dcefe3; border-radius: 0 60% 60% 0 / 0 50% 50% 0; }
+  .cs-toe { right: 0; top: 30%; width: 34%; bottom: 34%; background: #a7d9c0; border-radius: 0 60% 60% 0 / 0 50% 50% 0; }
   .cs-lace { width: 2px; height: 26%; background: var(--logo); border-radius: 2px; left: 38%; top: 22%; transform: rotate(-18deg); }
   .cs-lace.l2 { left: 48%; top: 32%; }
   .cs-lace.l3 { left: 58%; top: 42%; }
-  .cs-stripe { left: 14%; right: 26%; top: 56%; height: 4px; background: #7fb898; border-radius: 4px; opacity: .9; }
-  .cs-sole { left: 0; right: 0; bottom: 4%; height: 22%; background: #2f6e4c; border-radius: 999px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.15); }
+  .cs-stripe { left: 14%; right: 26%; top: 56%; height: 4px; background: var(--logo); border-radius: 4px; opacity: .9; }
+  .cs-sole { left: 0; right: 0; bottom: 4%; height: 22%; background: #1d5a40; border-radius: 999px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.35); }
   .page i { display: block; height: 10px; border-radius: 4px; background: var(--line); margin-bottom: 12px; }
   .pdp-name { font-weight: 800; font-size: 17px; letter-spacing: -.01em; color: var(--ink); }
   .pdp-meta { margin-top: 2px; font-size: 12.5px; color: var(--meta); }
   .pdp-price { margin-top: 12px; font-weight: 800; font-size: 20px; letter-spacing: -.02em; color: var(--ink); }
   .pdp-desc { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--meta); }
-  .page .buy { display: inline-block; margin-top: 16px; padding: 9px 16px; border-radius: 8px; background: var(--logo); color: #ffffff; font-weight: 700; font-size: 13px; }
+  .page .buy { display: inline-block; margin-top: 16px; padding: 9px 16px; border-radius: 8px; background: var(--logo); color: var(--on-logo); font-weight: 700; font-size: 13px; }
 
   section { padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--line); }
-  h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.12; letter-spacing: -.025em; font-weight: 800; max-width: 20ch; color: var(--ink); }
+  h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.12; letter-spacing: -.025em; font-weight: 800; max-width: 20ch; color: #ffffff; }
   .sub { margin-top: 14px; color: var(--meta); max-width: 54ch; }
   .trio { margin-top: 48px; display: grid; gap: 28px; }
   .trio h3 { font-size: 1.05rem; margin: 18px 0 4px; font-weight: 700; color: var(--ink); }
@@ -136,7 +123,8 @@
   .steps p { color: var(--meta); font-size: 15.5px; }
 
   .rows { margin-top: 44px; border-top: 1px solid var(--line); }
-  .row { display: grid; gap: 6px 40px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .row { display: grid; gap: 6px 40px; padding: 24px 0; border-bottom: 1px solid var(--line); transition: background .2s; }
+  .row:hover { background: linear-gradient(90deg, rgba(16,185,129,.06), transparent 70%); }
   .row span { color: var(--meta); font-size: 15px; }
   .row strong { font-size: 1.2rem; font-weight: 700; letter-spacing: -.015em; line-height: 1.35; color: var(--ink); }
 
@@ -157,22 +145,22 @@
   details p { padding: 0 0 20px; color: var(--meta); font-size: 15.5px; max-width: 60ch; }
   details p a { color: var(--logo); text-decoration: underline; }
 
-  /* verdict cards: buy is logo green, wait is mid green, skip is deep green */
-  .vd { --v: var(--logo); background: #ffffff; border: 1px solid var(--line); border-top: 3px solid var(--v); border-radius: 22px; padding: 18px 20px; box-shadow: 0 18px 36px -24px rgba(31,79,54,.35); font-size: 14px; line-height: 1.5; text-align: left; color: var(--ink); }
-  .vd.wait { --v: #7fb898; border-top-style: dashed; }
-  .vd.skip { --v: #1f4f36; border-top-style: dotted; }
+  /* verdict cards: buy is emerald, wait is mint, skip is deep emerald */
+  .vd { --v: var(--logo); background: var(--raise); border: 1px solid var(--line); border-top: 3px solid var(--v); border-radius: 22px; padding: 18px 20px; box-shadow: 0 18px 40px -26px rgba(16,185,129,.4); font-size: 14px; line-height: 1.5; text-align: left; color: var(--ink); }
+  .vd.wait { --v: var(--wait); border-top-style: dashed; }
+  .vd.skip { --v: var(--skip); border-top-style: dotted; }
   .vt { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; font-weight: 800; color: var(--ink); }
   .vt small { font-weight: 500; color: var(--meta); font-size: 13px; }
   .vd h3 { font-size: 1.05rem; margin: 0; color: var(--ink); }
   .vd p { color: var(--meta); font-size: 13.5px; }
-  .badge { display: inline-block; margin: 10px 0 8px; padding: 4px 13px; border-radius: 999px; font-weight: 800; background: var(--logo-tint); color: var(--ink); border: 1px solid var(--v); }
+  .badge { display: inline-block; margin: 10px 0 8px; padding: 4px 13px; border-radius: 999px; font-weight: 800; background: var(--logo-tint); color: var(--v); border: 1px solid var(--v); }
   .deals { margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; }
   .deals li { display: flex; justify-content: space-between; padding: 8px 12px; font-size: 13.5px; color: var(--ink); }
   .deals li + li { border-top: 1px solid var(--line); }
   .deals .amt { font-weight: 700; white-space: nowrap; color: var(--logo); }
 
-  /* phone popup mockup: the real extension UI, recoloured in green */
-  .xp { width: 100%; max-width: 380px; background: #ffffff; border: 1px solid var(--line); border-radius: 26px; box-shadow: 0 16px 36px -18px rgba(31,79,54,.35); padding-bottom: 6px; font-size: 14px; line-height: 1.5; color: var(--ink); }
+  /* phone popup mockup: the real extension UI, emerald on dark */
+  .xp { width: 100%; max-width: 380px; background: var(--raise); border: 1px solid var(--line); border-radius: 26px; box-shadow: 0 20px 44px -20px rgba(16,185,129,.35); padding-bottom: 6px; font-size: 14px; line-height: 1.5; color: var(--ink); }
   .xp-top { display: flex; align-items: center; gap: 8px; padding: 14px 18px 10px; }
   .xp-top img { width: 28px; height: 28px; box-sizing: border-box; padding: 4px; object-fit: contain; border-radius: 9px; background: var(--card); border: 1px solid var(--line); }
   .xp-top b { font-weight: 800; font-size: 19px; color: var(--logo); }
@@ -180,33 +168,33 @@
   .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0 14px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
   .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 2px 6px; border-radius: 999px; font-size: 11px; line-height: 1; font-weight: 700; color: var(--meta); }
   .tab svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  .tab.on { background: var(--logo); color: #ffffff; box-shadow: 0 4px 12px -4px rgba(79,155,108,.6); }
+  .tab.on { background: var(--logo); color: var(--on-logo); box-shadow: 0 4px 16px -4px rgba(16,185,129,.7); }
   .xpan { padding: 16px 18px 20px; }
   .xrow { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
-  .xrow span { padding: 8px 14px; border-radius: 14px; border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--ink); background: #ffffff; }
-  .xrow span:first-child { background: var(--logo); border-color: var(--logo); color: #ffffff; }
+  .xrow span { padding: 8px 14px; border-radius: 14px; border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--ink); background: var(--card); }
+  .xrow span:first-child { background: var(--logo); border-color: var(--logo); color: var(--on-logo); }
   .xl { display: block; font-size: 13px; font-weight: 600; color: var(--ink); }
   .xl + .xl { margin-top: 12px; }
-  .xi { display: block; margin-top: 6px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: #ffffff; font-weight: 400; font-size: 14px; color: var(--ink); }
-  .xb { display: block; margin-top: 14px; text-align: center; padding: 11px; border-radius: 14px; background: var(--logo); color: #ffffff; font-weight: 600; }
+  .xi { display: block; margin-top: 6px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: #000000; font-weight: 400; font-size: 14px; color: var(--ink); }
+  .xb { display: block; margin-top: 14px; text-align: center; padding: 11px; border-radius: 14px; background: var(--logo); color: var(--on-logo); font-weight: 600; }
   .xp h3 { margin: 0 0 4px; font-size: 1.15rem; color: var(--ink); }
   .xp .sm { font-size: 12.5px; color: var(--meta); margin-bottom: 12px; }
   .browser .xp { position: absolute; top: 58px; right: 16px; width: 340px; }
   .steps .xp { margin-top: 20px; }
   .steps .xpan { padding: 16px 16px 14px; }
 
-  .final { background: var(--card); border-top: 1px solid var(--line); }
+  .final { background: radial-gradient(ellipse 60% 80% at 50% 120%, rgba(16,185,129,.14), transparent 70%), var(--bg); border-top: 1px solid var(--line); }
   .final h2 { max-width: 18ch; }
   .final .sub { color: var(--meta); }
 
-  footer { padding: 40px 0 48px; font-size: 14px; color: var(--meta); }
+  footer { padding: 40px 0 48px; font-size: 14px; color: var(--meta); border-top: 1px solid var(--line); }
   .foot { display: grid; gap: 24px; }
   .foot nav { flex-wrap: wrap; gap: 8px 24px; }
   .foot b { color: var(--logo); }
 
-  .popup { border: 1px solid var(--line); border-top: 3px solid var(--logo); border-radius: 12px; padding: 0; width: min(380px, calc(100vw - 32px)); max-height: calc(100vh - 100px); overflow: auto; background: #ffffff; color: var(--ink); margin: 76px auto auto; box-shadow: 0 24px 48px -20px rgba(31,79,54,.4); }
+  .popup { border: 1px solid var(--line); border-top: 3px solid var(--logo); border-radius: 12px; padding: 0; width: min(380px, calc(100vw - 32px)); max-height: calc(100vh - 100px); overflow: auto; background: var(--raise); color: var(--ink); margin: 76px auto auto; box-shadow: 0 30px 60px -20px rgba(16,185,129,.35); }
   .popup[open] { animation: popIn .2s ease-out; }
-  .popup::backdrop { background: rgba(31,79,54,.25); }
+  .popup::backdrop { background: rgba(0,0,0,.72); }
   @keyframes popIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
   .popin { padding: 18px 20px 20px; }
   .pop-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; font-size: 15px; }
@@ -215,19 +203,20 @@
   .x:hover { color: var(--ink); }
   .popup label { display: block; font-size: 13px; font-weight: 600; margin-top: 12px; color: var(--ink); }
   .popup label span { font-weight: 400; color: var(--meta); }
-  .popup input, .popup select, .popup textarea { width: 100%; margin-top: 6px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: #ffffff; font: inherit; font-size: 14px; color: var(--ink); resize: vertical; }
+  .popup input, .popup select, .popup textarea { width: 100%; margin-top: 6px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: #000000; font: inherit; font-size: 14px; color: var(--ink); resize: vertical; }
+  .popup input::placeholder, .popup textarea::placeholder { color: #4f6a5c; }
   .popup input:focus, .popup select:focus, .popup textarea:focus { outline: 2px solid var(--logo); outline-offset: 1px; }
   .popup .btn { width: 100%; margin-top: 16px; }
   .popup .btn:disabled { opacity: .6; cursor: wait; }
   .res { --v: var(--logo); margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
-  .res.wait { --v: #7fb898; }
-  .res.skip { --v: #1f4f36; }
+  .res.wait { --v: var(--wait); }
+  .res.skip { --v: var(--skip); }
   .res .badge { margin: 0 0 8px; }
   .res p { font-size: 14.5px; color: var(--ink); }
-  .res.err p { color: #8a2d2d; }
+  .res.err p { color: #f87171; }
   .pop-note { margin-top: 14px; font-size: 12.5px; color: var(--meta); line-height: 1.5; }
   @media (min-width: 760px) { .popup { margin: 76px 24px auto auto; } }
-  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #ffffff; color: var(--ink); border: 1px solid var(--logo); padding: 12px 18px; border-radius: 10px; font-size: 14px; max-width: calc(100vw - 32px); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--raise); color: var(--ink); border: 1px solid var(--logo); padding: 12px 18px; border-radius: 10px; font-size: 14px; max-width: calc(100vw - 32px); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60; box-shadow: 0 0 24px -6px rgba(16,185,129,.5); }
   .toast.show { opacity: 1; }
 
   @media (min-width: 900px) {
@@ -246,289 +235,3 @@
 
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .popup[open] { animation: none; } .scroll-down { animation: none; } .cube, .cube-wrap { animation: none !important; } }
 </style>
-</head>
-<body>
-
-<section class="intro" id="intro">
-  <div class="cubes" id="cubes" aria-hidden="true"></div>
-  <div class="intro-inner">
-    <p class="intro-welcome">Welcome to</p>
-    <div class="intro-logo-ph">
-      <img src="buryit.png" alt="Buryit logo" width="148" height="148">
-    </div>
-    <h1 class="intro-title">BURYIT</h1>
-  </div>
-  <a href="#top" class="scroll-down" aria-label="Scroll down">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
-  </a>
-</section>
-
-<div class="site-content" id="site-content">
-
-<header class="top" id="top">
-  <div class="wrap top-row">
-    <a class="brand" href="./" aria-label="Buryit home"><img src="buryit.png" alt="" width="28" height="28" onerror="this.style.display='none'">Buryit</a>
-    <nav class="main" aria-label="Primary">
-      <a href="#answers">Verdicts</a>
-      <a href="#how">How it works</a>
-      <a href="/install">Install</a>
-      <a href="#benefits">Benefits</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <button type="button" class="btn" data-launch>Launch App</button>
-  </div>
-</header>
-
-<main>
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <h1>Buy less on impulse. Pay less when you do.</h1>
-        <p class="lede">Buryit is a browser extension for online shoppers who want a second opinion. It checks what you've already bought, compares prices at your favorite stores, and tells you to buy, wait, or skip.</p>
-        <div class="cta">
-          <button type="button" class="btn btn-primary btn-lg" data-launch data-install>Download for Chrome. It's free.</button>
-          <a class="btn btn-lg" href="#answers">See a verdict</a>
-        </div>
-        <div class="stat hero-stat"><strong>3 in 4</strong><span>people said Buryit stopped them from buying on impulse</span></div>
-        <div class="proof">
-          <p><b>Bring your own AI:</b>Groq, OpenAI, Anthropic, Gemini and more</p>
-          <p><b>Compares prices at:</b>Amazon.ae, Noon, Sharaf DG and other trusted stores</p>
-          <p><b>Private by design:</b>No account. Your history stays on your device.</p>
-        </div>
-      </div>
-
-      <div>
-        <div class="browser" aria-label="The real Buryit popup open on a store page"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">noon.com/running-shoes</div></div><div class="page"><div class="img"><div class="css-shoe" role="img" aria-label="Running shoe illustration"><span class="cs-upper"></span><span class="cs-collar"></span><span class="cs-toe"></span><span class="cs-lace l1"></span><span class="cs-lace l2"></span><span class="cs-lace l3"></span><span class="cs-stripe"></span><span class="cs-sole"></span></div></div><div class="pdp"><p class="pdp-name">Running shoes</p><p class="pdp-meta">Road running · Size 42</p><p class="pdp-price">AED 549</p><p class="pdp-desc">Lightweight daily trainer with a cushioned midsole and breathable mesh upper.</p><span class="buy">Add to cart</span></div></div><div class="xp"><div class="xp-top"><img src="buryit.png" alt="" width="28" height="28"><b>Buryit</b><small>Buy less on impulse.</small></div><div class="tabs" aria-hidden="true"><span class="tab on"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><path d="M5.3 8.3l1.8 1.8 3.6-3.8"/></svg>Check</span><span class="tab"><svg viewBox="0 0 16 16"><path d="M3.2 5.3h9.6l-.7 7.6H3.9z"/><path d="M5.8 5.3V4.2a2.2 2.2 0 0 1 4.4 0v1.1"/></svg>Purchases</span><span class="tab"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.1"/><path d="M8 1.9v1.7M8 12.4v1.7M2.6 8h1.7M11.7 8h1.7M4.1 4.1l1.2 1.2M10.7 10.7l1.2 1.2M4.1 11.9l1.2-1.2M10.7 5.3l1.2-1.2"/></svg>Settings</span><span class="tab"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><path d="M6.4 6.4a1.7 1.7 0 1 1 2.4 1.5c-.5.3-.8.7-.8 1.2v.3"/><circle cx="8" cy="11.5" r=".5" fill="currentColor"/></svg>Help</span></div><div class="xpan"><div class="vd"><div class="vt"><b>Buryit</b><small>AED 549</small></div><h3>Running shoes</h3><span class="badge">Buy</span><p>No similar purchase in 14 months. Fair price. Noon has it for less.</p><ul class="deals"><li><span>Noon</span><span class="amt">AED 489</span></li><li><span>Amazon.ae</span><span class="amt">AED 509</span></li></ul><div class="xrow"><span>I bought it</span><span>Didn’t buy it</span></div></div></div></div></div><p class="caption">The real Buryit popup, taken from the extension itself.</p>
-      </div>
-    </div>
-  </div>
-
-  <section id="answers">
-    <div class="wrap">
-      <h2>Three answers. No guesswork.</h2>
-      <p class="sub">Every check ends the same way, with a short reason in plain English.</p>
-      <div class="trio"><div><div class="vd"><div class="vt"><b>Buryit</b><small>AED 549</small></div><h3>Running shoes</h3><span class="badge">Buy</span><p>No similar purchase in 14 months. Fair price.</p></div><h3>Buy</h3><p>You need it, and the price is fair.</p></div><div><div class="vd wait"><div class="vt"><b>Buryit</b><small>AED 1,199</small></div><h3>Headphones</h3><span class="badge">Wait</span><p>Noon sells it for AED 1,049. Compare before you pay more.</p><ul class="deals"><li><span>Noon</span><span class="amt">AED 1,049</span></li></ul></div><h3>Wait</h3><p>Worth considering, but a better deal exists.</p></div><div><div class="vd skip"><div class="vt"><b>Buryit</b><small>AED 220</small></div><h3>Desk lamp</h3><span class="badge">Skip</span><p>You bought a desk lamp 2 months ago. You likely don’t need another.</p></div><h3>Skip</h3><p>You already own something that does the job.</p></div></div>
-    </div>
-  </section>
-
-  <section id="how">
-    <div class="wrap">
-      <h2>Set up once. Check in seconds.</h2>
-      <p class="inst">Not installed yet? <a href="/install?dl=1">Download it and follow the 2-minute install guide.</a></p>
-      <ol class="steps"><li><h3>Add your AI key</h3><p>Choose a provider and paste your key. Buryit loads the model list for you. The key stays on your device.</p><div class="xp"><div class="xpan"><h3>Connect your AI</h3><p class="sm">Buryit uses your own API key to write its verdicts.</p><span class="xl">AI provider<span class="xi">Groq</span></span><span class="xl">API key<span class="xi">••••••••3f9a</span></span><span class="xb">Save and continue</span></div></div></li><li><h3>Type what you’re eyeing</h3><p>Enter the item and its price, or press Detect on a product page. That’s all Buryit needs from you.</p><div class="xp"><div class="xpan"><span class="xl">What are you eyeing?<span class="xi">Wireless earbuds</span></span><span class="xl">Price (AED)<span class="xi">349</span></span><span class="xb">Analyze purchase</span></div></div></li><li><h3>Get your verdict</h3><p>Buryit checks your history and store prices, then answers. If it’s worth buying, you’ll still see up to two cheaper options.</p><div class="xp"><div class="xpan"><div class="vd wait"><div class="vt"><b>Buryit</b><small>AED 349</small></div><h3>Wireless earbuds</h3><span class="badge">Wait</span><p>Amazon.ae has the same pair for less.</p><ul class="deals"><li><span>Amazon.ae</span><span class="amt">AED 319</span></li></ul></div></div></div></li></ol>
-    </div>
-  </section>
-
-  <section id="benefits">
-    <div class="wrap">
-      <h2>What it does, and what you get</h2>
-      <div class="rows"><div class="row"><span>Keeps a private log of your purchases</span><strong>You’ll know you already own running shoes before buying a third pair.</strong></div><div class="row"><span>Checks Google Shopping and Amazon.ae in a background tab</span><strong>You see the cheaper price from trusted stores like Amazon.ae, Noon and Sharaf DG without opening ten tabs.</strong></div><div class="row"><span>Works with your own AI key</span><strong>Pick Groq, OpenAI, Anthropic, Gemini, OpenRouter or any OpenAI-compatible provider. You pay only for what you use.</strong></div><div class="row"><span>Gives one verdict with a short reason</span><strong>No spreadsheets and no willpower needed.</strong></div><div class="row"><span>Spots product pages and asks first</span><strong>Turn it on in Settings. Buryit reads the name and price only after you tap Yes, and you can mute any site.</strong></div><div class="row"><span>Gives everyone their own log</span><strong>Add the people you shop with. Each gets their own purchases and checks.</strong></div></div>
-      <div class="quote stat"><strong>3 in 4</strong><p>people said Buryit stopped them from buying on impulse.</p></div>
-      <!-- Add real testimonials, user counts or press logos here once you have them. -->
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="wrap faq-grid">
-      <h2>Still wondering?</h2>
-      <div>
-        <details><summary>Is Buryit really free?</summary><p>Yes. You pay your AI provider directly for what you use, and some providers offer free usage.</p></details>
-        <details><summary>How do I install it?</summary><p>Press Download. Buryit comes as a zip. Unzip it, open your browser’s extensions page, turn on Developer mode and choose Load unpacked. The <a href="/install">install guide</a> walks you through it in about two minutes.</p></details>
-        <details><summary>Do I need to be technical to set it up?</summary><p>No. Follow the install guide, then paste one key from your AI provider and pick a model from the list. After that, you type an item and a price.</p></details>
-        <details><summary>Will it slow down my shopping?</summary><p>It takes seconds, and it’s optional. Open it only when you’re tempted.</p></details>
-        <details><summary>What if the verdict is wrong?</summary><p>You’re always in charge. Buryit is a second opinion, not a lock on your wallet.</p></details>
-        <details><summary>Can more than one person use it?</summary><p>Yes. Add people in Settings. Each one has their own purchase log, and when there’s more than one, Buryit asks who a check is for.</p></details>
-        <details><summary>Which AI providers can I use?</summary><p>Groq, OpenAI, Anthropic, Google Gemini, OpenRouter, or any provider with an OpenAI-compatible API. Buryit loads the model list from the provider, and you can switch any time.</p></details>
-        <details><summary>Where does the price data come from?</summary><p>Buryit searches Google Shopping and Amazon.ae from inside your own browser, then closes the tabs. It only recommends trusted stores. Price search works with AED prices.</p></details>
-        <details><summary>Why did Buryit ask me about a page?</summary><p>Buryit spotted a product page on your device. It only reads the name and price if you tap Yes. You can mute a site, or turn prompts off in Settings.</p></details>
-        <details><summary>Which browsers work?</summary><p>Chrome, Edge, and Brave on a computer.</p></details>
-        <details><summary>Is this financial advice?</summary><p>No.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="final">
-    <div class="wrap">
-      <h2>Ask Buryit before you buy.</h2>
-      <p class="sub">Free, private, and 3 in 4 people said it stopped them buying on impulse.</p>
-      <div class="cta"><button type="button" class="btn btn-primary btn-lg" data-launch data-install>Download for Chrome. It's free.</button></div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap foot">
-    <div><b>Buryit</b><br>Not financial advice, just a second opinion.<br><span id="year"></span></div>
-    <nav aria-label="Footer"><a href="#answers">Verdicts</a><a href="#how">How it works</a><a href="/install">Install guide</a><a href="#faq">FAQ</a></nav>
-  </div>
-</footer>
-
-</div><!-- /.site-content -->
-
-<dialog class="popup" id="popup" aria-labelledby="popTitle">
-  <div class="popin">
-    <div class="pop-top"><b id="popTitle">Buryit</b><button type="button" class="x" id="popClose" aria-label="Close">&times;</button></div>
-    <form id="analyzer">
-      <label>What are you eyeing?<input id="fItem" required maxlength="80" placeholder="Wireless earbuds" autocomplete="off"></label>
-      <label>Price (AED)<input id="fPrice" type="number" min="0" step="0.01" inputmode="decimal" required placeholder="349"></label>
-      <label>Recent purchases <span>(optional)</span><textarea id="fHist" rows="3" placeholder="Running shoes, 14 months ago"></textarea></label>
-      <label>AI provider<select id="fProv"><option value="groq">Groq</option><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option></select></label>
-      <label>API key<input id="fKey" type="password" autocomplete="off" required placeholder="Paste your key"></label>
-      <button type="submit" class="btn btn-primary" id="goBtn">Analyze purchase</button>
-    </form>
-    <div id="out" aria-live="polite"></div>
-    <p class="pop-note">Your key and notes stay in this browser. The item, price and notes are sent to the AI provider you choose. Store price comparison runs in the extension.</p>
-  </div>
-</dialog>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-(function () {
-  'use strict';
-  var INSTALL_URL = '/install?dl=1'; // starts the zip download, then shows the install guide
-  var toast = document.getElementById('toast'), timer;
-  function say(m) { toast.textContent = m; toast.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('show'); }, 3500); }
-  function hasExt() { return document.documentElement.hasAttribute('data-buryit-extension'); }
-  function callExt(action) {
-    return new Promise(function (resolve) {
-      var id = 'buryit-' + Date.now() + '-' + Math.random().toString(36).slice(2), done = false, t;
-      function finish(p) { if (done) return; done = true; window.removeEventListener('message', onMsg); clearTimeout(t); resolve(p); }
-      function onMsg(e) { var d = e.data; if (e.source !== window || !d || d.source !== 'buryit-extension' || d.requestId !== id) return; finish(d.response || null); }
-      t = setTimeout(function () { finish(null); }, 1500);
-      window.addEventListener('message', onMsg);
-      window.postMessage({ source: 'buryit-site', action: action, requestId: id }, '*');
-    });
-  }
-  var MODELS = { groq: 'llama-3.3-70b-versatile', openai: 'gpt-4o-mini', anthropic: 'claude-haiku-5-5' }; // update if a provider retires a model
-  var ENDPOINTS = { groq: 'https://api.groq.com/openai/v1/chat/completions', openai: 'https://api.openai.com/v1/chat/completions' };
-  var SYSTEM = 'You are Buryit, a calm shopping advisor. Decide whether the user should buy, wait, or skip an item. Use their recent purchases to check if they already own something similar and how long ago they bought it. Reply with JSON only: {"verdict":"buy"|"wait"|"skip","reason":"one or two plain sentences"}. Use "wait" when the need is real but they should compare prices or give it time.';
-
-  var pop = document.getElementById('popup'), form = document.getElementById('analyzer'), out = document.getElementById('out'), goBtn = document.getElementById('goBtn');
-  var fItem = document.getElementById('fItem'), fPrice = document.getElementById('fPrice'), fHist = document.getElementById('fHist'), fProv = document.getElementById('fProv'), fKey = document.getElementById('fKey');
-  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
-
-  function openPopup() {
-    fProv.value = ls('buryit.prov') || 'groq'; fKey.value = ls('buryit.key') || ''; fHist.value = ls('buryit.hist') || '';
-    out.textContent = '';
-    if (typeof pop.showModal === 'function') pop.showModal(); else pop.setAttribute('open', '');
-    fItem.focus();
-  }
-  document.getElementById('popClose').addEventListener('click', function () { pop.close(); });
-  pop.addEventListener('click', function (e) { if (e.target === pop) pop.close(); });
-
-  function show(cls, badge, text) {
-    out.textContent = '';
-    var box = document.createElement('div'); box.className = 'res ' + cls;
-    if (badge) { var b = document.createElement('span'); b.className = 'badge'; b.textContent = badge; box.appendChild(b); }
-    var p = document.createElement('p'); p.textContent = text; box.appendChild(p);
-    out.appendChild(box);
-  }
-
-  async function ask(prov, key, msg) {
-    var res;
-    if (prov === 'anthropic') {
-      res = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify({ model: MODELS.anthropic, max_tokens: 300, system: SYSTEM, messages: [{ role: 'user', content: msg }] }) });
-    } else {
-      res = await fetch(ENDPOINTS[prov], { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key }, body: JSON.stringify({ model: MODELS[prov], temperature: 0.2, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: msg }] }) });
-    }
-    var data = await res.json().catch(function () { return {}; });
-    if (!res.ok) throw new Error((data.error && data.error.message) || 'The provider returned an error (' + res.status + ').');
-    var text = prov === 'anthropic' ? (data.content && data.content[0] && data.content[0].text) : (data.choices && data.choices[0] && data.choices[0].message.content);
-    var m = (text || '').match(/\{[\s\S]*\}/);
-    if (!m) throw new Error('Could not read the answer. Please try again.');
-    return JSON.parse(m[0]);
-  }
-
-  form.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    var prov = fProv.value, key = fKey.value.trim(), hist = fHist.value.trim();
-    ls('buryit.prov', prov); ls('buryit.key', key); ls('buryit.hist', hist);
-    goBtn.disabled = true; goBtn.textContent = 'Analyzing...'; out.textContent = '';
-    try {
-      var r = await ask(prov, key, 'Item: ' + fItem.value.trim() + '\nPrice: AED ' + fPrice.value + '\nRecent purchases:\n' + (hist || '(none provided)'));
-      var v = String(r.verdict).toLowerCase();
-      if (['buy', 'wait', 'skip'].indexOf(v) < 0) throw new Error('Could not read the answer. Please try again.');
-      show(v, v.charAt(0).toUpperCase() + v.slice(1), String(r.reason || ''));
-    } catch (err) {
-      show('err', '', err instanceof TypeError ? 'Could not reach the provider. Check your connection and key.' : err.message);
-    }
-    goBtn.disabled = false; goBtn.textContent = 'Analyze purchase';
-  });
-
-  Array.prototype.forEach.call(document.querySelectorAll('[data-launch]'), function (btn) {
-    btn.addEventListener('click', async function () {
-      if (hasExt()) { var r = await callExt('openPopup'); say(r && r.ok ? 'Opened in the Buryit extension.' : 'Click the Buryit icon in your toolbar to open it.'); }
-      else if (btn.hasAttribute('data-install')) { window.location.href = INSTALL_URL; }
-      else { openPopup(); }
-    });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('#faq details'), function (d) {
-    var sum = d.querySelector('summary'), body = d.querySelector('p'), anim = null;
-    sum.addEventListener('click', function (e) {
-      if (!body.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      e.preventDefault();
-      if (anim) anim.cancel();
-      var opening = !d.open || d.classList.contains('is-closing');
-      d.classList.remove('is-closing');
-      if (opening) d.open = true; else d.classList.add('is-closing');
-      var h = body.offsetHeight, pb = getComputedStyle(body).paddingBottom;
-      var full = { height: h + 'px', paddingBottom: pb, opacity: 1 }, none = { height: '0px', paddingBottom: '0px', opacity: 0 };
-      body.style.overflow = 'hidden';
-      anim = body.animate(opening ? [none, full] : [full, none], { duration: 260, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: opening ? 'none' : 'forwards' });
-      anim.onfinish = function () {
-        body.style.overflow = '';
-        if (!opening) { d.open = false; d.classList.remove('is-closing'); }
-      };
-      anim.oncancel = function () { body.style.overflow = ''; };
-    });
-  });
-
-  document.getElementById('year').textContent = '\u00A9 ' + new Date().getFullYear();
-
-  // Build the 3D green cubes. Each one spins and drifts on its own timing, so the motion never stops.
-  var cubesEl = document.getElementById('cubes');
-  if (cubesEl) {
-    var CUBES = [
-      { l: 6,  t: 16, s: 58, d: 16, fd: 6,   delay: -2 },
-      { l: 20, t: 72, s: 34, d: 12, fd: 5,   delay: -7 },
-      { l: 80, t: 12, s: 46, d: 20, fd: 7,   delay: -4 },
-      { l: 90, t: 64, s: 74, d: 18, fd: 8,   delay: -9 },
-      { l: 44, t: 6,  s: 26, d: 10, fd: 4.5, delay: -1 },
-      { l: 70, t: 84, s: 40, d: 14, fd: 6.5, delay: -5 },
-      { l: 10, t: 44, s: 90, d: 24, fd: 9,   delay: -11 },
-      { l: 94, t: 36, s: 30, d: 11, fd: 5.5, delay: -3 }
-    ];
-    var faces = ['front', 'back', 'right', 'left', 'top', 'bottom'];
-    cubesEl.innerHTML = CUBES.map(function (c) {
-      return '<div class="cube-wrap" style="--s:' + c.s + 'px;left:' + c.l + '%;top:' + c.t + '%;--fd:' + c.fd + 's">' +
-        '<div class="cube" style="--d:' + c.d + 's;--delay:' + c.delay + 's">' +
-        faces.map(function (f) { return '<i class="face ' + f + '"></i>'; }).join('') +
-        '</div></div>';
-    }).join('');
-  }
-
-  // Fade and lift the intro away as the page scrolls over it.
-  var introInner = document.querySelector('.intro-inner');
-  var scrollArrow = document.querySelector('.scroll-down');
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduceMotion && introInner) {
-    var ticking = false;
-    function updateIntro() {
-      var vh = window.innerHeight || document.documentElement.clientHeight;
-      var p = Math.min(Math.max(window.scrollY / (vh * 0.85), 0), 1);
-      introInner.style.opacity = String(1 - p);
-      introInner.style.transform = 'translateY(' + (-p * 70) + 'px) scale(' + (1 - p * 0.12) + ')';
-      if (scrollArrow) scrollArrow.style.opacity = String(Math.max(1 - p * 3, 0));
-      ticking = false;
-    }
-    updateIntro();
-    window.addEventListener('scroll', function () {
-      if (!ticking) { window.requestAnimationFrame(updateIntro); ticking = true; }
-    }, { passive: true });
-    window.addEventListener('resize', updateIntro);
-  }
-})();
-</script>
-</body>
-</html>
